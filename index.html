@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Epoché Studios — Campaign Gameplan</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0d0d0d;
+  --cream: #f9f6f0;
+  --warm-grey: #e8e4dc;
+  --mid-grey: #b8b0a4;
+  --accent: #c4543a;
+  --accent-soft: #f0e4df;
+  --gold: #a08050;
+  --gold-soft: #f5ede0;
+  --green: #2d6a4f;
+  --green-soft: #d6f0e0;
+  --blue-soft: #e8f0fe;
+  --blue: #1a56db;
+  --pad: 52px;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  font-family:'DM Sans',sans-serif;
+  background:#eeebe3;
+  color:var(--ink);
+  font-size:14px;
+  line-height:1.72;
+}
+
+/* ── NAV ── */
+.nav{
+  position:sticky;top:0;z-index:100;
+  background:var(--ink);
+  display:flex;align-items:stretch;
+}
+
+.nav-brand{
+  font-family:'Cormorant Garamond',serif;
+  font-size:17px;font-style:italic;font-weight:300;
+  color:var(--mid-grey);
+  padding:0 26px;
+  display:flex;align-items:center;
+  border-right:1px solid #2a2a2a;
+  white-space:nowrap;letter-spacing:0.02em;
+}
+
+.tab-btn{
+  background:none;border:none;
+  color:var(--mid-grey);
+  font-family:'DM Mono',monospace;
+  font-size:9px;letter-spacing:0.18em;text-transform:uppercase;
+  padding:15px 24px;cursor:pointer;
+  border-right:1px solid #2a2a2a;
+  display:flex;align-items:center;gap:9px;
+  transition:all 0.12s;
+}
+.tab-btn:hover{color:var(--cream);background:#1a1a1a}
+.tab-btn.active{color:var(--cream);background:#1a1a1a;border-bottom:2px solid var(--accent)}
+.tab-num{color:var(--accent);font-size:8px}
+
+/* ── PAGES ── */
+.page{display:none;max-width:940px;margin:0 auto;padding:52px var(--pad) 110px}
+.page.active{display:block}
+
+/* ── HEADER ── */
+.ph{border-top:3px solid var(--ink);padding-top:38px;margin-bottom:60px}
+.ph-label{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.22em;text-transform:uppercase;color:var(--mid-grey);margin-bottom:16px}
+h1{font-family:'Cormorant Garamond',serif;font-size:54px;font-weight:300;line-height:1.05;letter-spacing:-0.02em}
+h1 em{font-style:italic;color:var(--accent)}
+.ph-sub{font-size:13.5px;color:var(--mid-grey);margin-top:12px;font-weight:300}
+.ph-meta{display:flex;gap:32px;flex-wrap:wrap;margin-top:26px;padding-top:20px;border-top:1px solid var(--warm-grey)}
+.ph-meta-item label{font-family:'DM Mono',monospace;font-size:8.5px;letter-spacing:0.16em;text-transform:uppercase;color:var(--mid-grey);display:block;margin-bottom:3px}
+.ph-meta-item span{font-size:13px;font-weight:500}
+
+/* ── STRUCTURE ── */
+.section{margin-bottom:68px}
+.stag{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:9px}
+h2{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:400;letter-spacing:-0.01em;margin-bottom:18px;line-height:1.15}
+h3{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:400;margin-bottom:10px;margin-top:28px}
+h4{font-family:'DM Sans',sans-serif;font-size:10.5px;font-weight:500;letter-spacing:0.07em;text-transform:uppercase;margin-bottom:9px;color:var(--gold)}
+p{margin-bottom:13px;color:#2a2a2a;font-size:14px;line-height:1.72}
+p:last-child{margin-bottom:0}
+hr.rule{border:none;border-top:1px solid var(--warm-grey);margin:56px 0}
+small.note{font-size:11.5px;color:var(--mid-grey);line-height:1.5;display:block;margin-top:8px;font-style:italic}
+
+/* ── STAT GRID ── */
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1px;background:var(--warm-grey);border:1px solid var(--warm-grey);margin:18px 0 26px}
+.sc{background:var(--cream);padding:16px 18px}
+.sc .sl{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:0.16em;text-transform:uppercase;color:var(--mid-grey);display:block;margin-bottom:4px}
+.sc .sv{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:300;line-height:1;display:block}
+.sc .sn{font-size:10px;color:var(--mid-grey);margin-top:3px;display:block}
+.sv.bad{color:var(--accent)}.sv.ok{color:var(--gold)}.sv.good{color:var(--green)}.sv.win{color:#1a6b4a}
+
+/* ── PLATFORM HD ── */
+.phd{display:flex;align-items:center;gap:11px;margin:30px 0 14px;padding-bottom:12px;border-bottom:1px solid var(--warm-grey)}
+.pdot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.pdot-meta{background:#1877f2}.pdot-g{background:#ea4335}.pdot-shopify{background:#96bf48}
+.pname{font-family:'DM Mono',monospace;font-size:9.5px;letter-spacing:0.13em;text-transform:uppercase;font-weight:500}
+.pbadge{margin-left:auto;font-family:'DM Mono',monospace;font-size:8px;letter-spacing:0.1em;text-transform:uppercase;padding:2px 7px;background:var(--accent-soft);color:var(--accent);border-radius:2px}
+
+/* ── TABLES ── */
+table.dt{width:100%;border-collapse:collapse;font-size:12.5px;margin:12px 0 22px}
+table.dt th{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:0.13em;text-transform:uppercase;color:var(--mid-grey);padding:6px 9px;text-align:left;border-bottom:1px solid var(--warm-grey);white-space:nowrap}
+table.dt td{padding:8px 9px;border-bottom:1px solid var(--warm-grey);vertical-align:middle}
+table.dt tr:last-child td{border-bottom:none}
+.mono{font-family:'DM Mono',monospace;font-size:10.5px}
+
+/* ── BADGES ── */
+.badge{display:inline-block;font-family:'DM Mono',monospace;font-size:7.5px;letter-spacing:0.1em;text-transform:uppercase;padding:2px 6px;border-radius:2px;font-weight:500;white-space:nowrap}
+.b-active{background:var(--green-soft);color:var(--green)}
+.b-paused{background:#f0ede8;color:var(--mid-grey)}
+.b-win{background:#c8f0dc;color:#1a6b4a}
+.b-warn{background:#fff0d4;color:#8a5e00}
+.b-bad{background:var(--accent-soft);color:var(--accent)}
+.b-new{background:var(--blue-soft);color:var(--blue)}
+
+/* ── DELTA ── */
+.delta-up{color:var(--green);font-size:10.5px;font-weight:500}
+.delta-down{color:var(--accent);font-size:10.5px;font-weight:500}
+.delta-neu{color:var(--mid-grey);font-size:10.5px}
+
+/* ── CALLOUTS ── */
+.callout{padding:14px 18px;margin:16px 0;font-size:13.5px;line-height:1.65}
+.callout.red{background:var(--accent-soft);border-left:3px solid var(--accent)}
+.callout.red strong{color:var(--accent)}
+.callout.gold{background:var(--gold-soft);border-left:3px solid var(--gold)}
+.callout.gold strong{color:var(--gold)}
+.callout.green{background:var(--green-soft);border-left:3px solid var(--green)}
+.callout.green strong{color:var(--green)}
+.callout.blue{background:var(--blue-soft);border-left:3px solid var(--blue)}
+.callout.blue strong{color:var(--blue)}
+
+/* ── MONTH COMPARISON ── */
+.month-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--warm-grey);margin:20px 0}
+.month-col{background:var(--cream);padding:22px 20px}
+.month-label{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.16em;text-transform:uppercase;color:var(--mid-grey);display:block;margin-bottom:14px}
+.month-kpi{display:flex;justify-content:space-between;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--warm-grey);font-size:12.5px}
+.month-kpi:last-child{border-bottom:none}
+.month-kpi .mk{color:#555}
+.month-kpi .mv{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:400}
+.mv.bad{color:var(--accent)}.mv.ok{color:var(--gold)}.mv.good{color:var(--green)}
+
+/* ── CHANGE TABLE ── */
+.change-table{border:1px solid var(--warm-grey);margin:16px 0}
+.ct-hd{background:var(--ink);color:var(--cream);padding:10px 16px;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.14em;text-transform:uppercase}
+.ct-row{display:grid;grid-template-columns:1fr 1fr 1fr 80px;border-bottom:1px solid var(--warm-grey);font-size:12.5px}
+.ct-row:last-child{border-bottom:none}
+.ct-row.hdr{background:#f5f2ec;font-family:'DM Mono',monospace;font-size:8.5px;letter-spacing:0.1em;text-transform:uppercase;color:var(--mid-grey)}
+.ct-cell{padding:9px 14px;border-right:1px solid var(--warm-grey)}
+.ct-cell:last-child{border-right:none;text-align:center}
+
+/* ── ISSUES / STEPS ── */
+.ilist{list-style:none;margin:16px 0}
+.ilist li{display:flex;gap:13px;padding:13px 0;border-bottom:1px solid var(--warm-grey);font-size:13.5px;line-height:1.6}
+.ilist li:last-child{border-bottom:none}
+.in{font-family:'DM Mono',monospace;font-size:9.5px;color:var(--accent);padding-top:1px;flex-shrink:0;min-width:20px}
+.in.gold{color:var(--gold)}.in.green{color:var(--green)}
+.ilist strong{font-weight:500}
+
+/* ── HIGHLIGHT BAR ── */
+.hbar{background:var(--ink);color:var(--cream);padding:18px 22px;margin:20px 0;display:flex;align-items:center;gap:22px}
+.hbar-val{font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:300;color:#f0c070;flex-shrink:0;line-height:1}
+.hbar-text{font-size:13px;line-height:1.6}
+.hbar-label{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:0.16em;text-transform:uppercase;color:var(--mid-grey);margin-bottom:4px;display:block}
+
+/* ── PAGE 2 SPECIFIC ── */
+
+/* Funnel comparison */
+.funnel-compare{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--warm-grey);margin:20px 0}
+.fc-col{background:var(--cream);padding:0}
+.fc-hd{padding:14px 18px;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.15em;text-transform:uppercase;border-bottom:1px solid var(--warm-grey)}
+.fc-hd.current{background:#f5f2ec;color:var(--mid-grey)}
+.fc-hd.proposed{background:var(--ink);color:var(--cream)}
+.fc-body{padding:18px}
+.fc-stage{margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid var(--warm-grey)}
+.fc-stage:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.fc-stage-label{font-family:'DM Mono',monospace;font-size:8.5px;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:6px;display:block}
+.fc-stage-label.tof{color:var(--accent)}
+.fc-stage-label.mof{color:var(--gold)}
+.fc-stage-label.bof{color:var(--green)}
+.fc-stage-title{font-family:'Cormorant Garamond',serif;font-size:17px;margin-bottom:8px}
+.fc-list{list-style:none;font-size:12px;color:#555;line-height:1.65}
+.fc-list li{padding-left:12px;position:relative;margin-bottom:4px}
+.fc-list li::before{content:'—';position:absolute;left:0;color:var(--mid-grey);font-size:9px;top:2px}
+.fc-budget{margin-top:10px;padding:8px 10px;border-radius:2px;font-family:'DM Mono',monospace;font-size:10px}
+.fc-budget.none{background:#f5f2ec;color:var(--mid-grey)}
+.fc-budget.tof-bg{background:var(--accent-soft);color:var(--accent)}
+.fc-budget.mof-bg{background:var(--gold-soft);color:var(--gold)}
+.fc-budget.bof-bg{background:var(--green-soft);color:var(--green)}
+
+/* Proposal blocks */
+.prop-block{border:1px solid var(--warm-grey);margin:18px 0 28px}
+.prop-hd{background:var(--ink);color:var(--cream);padding:10px 16px;font-family:'DM Mono',monospace;font-size:8.5px;letter-spacing:0.13em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center}
+.prop-hd .ph-note{color:#f0c070}
+.prop-sub{display:grid;border-bottom:1px solid var(--warm-grey);background:#f5f2ec;font-family:'DM Mono',monospace;font-size:8px;letter-spacing:0.1em;text-transform:uppercase;color:var(--mid-grey)}
+.prop-row{display:grid;border-bottom:1px solid var(--warm-grey)}
+.prop-row:last-child{border-bottom:none}
+.mg{grid-template-columns:48px 240px 1fr 80px}
+.gg{grid-template-columns:56px 230px 1fr 90px}
+.pc{padding:10px 15px;border-right:1px solid var(--warm-grey);font-size:12px;vertical-align:top}
+.pc:last-child{border-right:none}
+.pc .pn{font-family:'DM Mono',monospace;font-size:10px;line-height:1.55;color:var(--ink)}
+.pc .pd{font-size:11.5px;color:#666;line-height:1.5;margin-top:3px}
+.pc .pb{font-family:'DM Mono',monospace;font-size:11px;color:var(--gold);text-align:right}
+
+/* stage pills */
+.pill{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:0.09em;text-transform:uppercase;padding:2px 6px;border-radius:2px;display:inline-block;margin-bottom:2px}
+.pill-tof{background:var(--accent-soft);color:var(--accent)}
+.pill-mof{background:var(--gold-soft);color:var(--gold)}
+.pill-bof{background:var(--green-soft);color:var(--green)}
+.pill-brand{background:var(--blue-soft);color:var(--blue)}
+.pill-nb{background:#fce8e8;color:#c53030}
+.pill-shop{background:#f0f0ff;color:#5b21b6}
+.pill-pmax{background:#f0faf0;color:#2f7a2f}
+
+/* Naming */
+.naming-box{background:var(--ink);color:var(--cream);padding:22px 26px;margin:16px 0;border-radius:2px}
+.naming-box .nlabel{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:0.18em;text-transform:uppercase;color:var(--mid-grey);display:block;margin-bottom:10px}
+.naming-formula{font-family:'DM Mono',monospace;font-size:13px;color:#f0c070;margin-bottom:12px;line-height:1.85;word-break:break-all}
+.nex{font-family:'DM Mono',monospace;font-size:11px;color:var(--mid-grey);margin-top:3px;line-height:1.7}
+.nex .hl{color:#8dd3c7}.nex .hl2{color:#f0c070}.nex .hl3{color:#b0f0c0}
+
+/* Naming anatomy */
+.naming-anatomy{border:1px solid var(--warm-grey);margin:18px 0}
+.na-hd{background:var(--ink);color:var(--cream);padding:10px 15px;font-family:'DM Mono',monospace;font-size:8.5px;letter-spacing:0.13em;text-transform:uppercase}
+.na-row{display:grid;grid-template-columns:160px 100px 1fr;border-bottom:1px solid var(--warm-grey)}
+.na-row:last-child{border-bottom:none}
+.na-row.sub{background:#f5f2ec;font-family:'DM Mono',monospace;font-size:8px;letter-spacing:0.1em;text-transform:uppercase;color:var(--mid-grey)}
+.na-cell{padding:9px 14px;border-right:1px solid var(--warm-grey);font-size:12.5px}
+.na-cell:last-child{border-right:none}
+.na-cell .nc{font-family:'DM Mono',monospace;font-size:10.5px;color:var(--accent)}
+.na-cell .nd{font-size:12px;color:#555;line-height:1.5;margin-top:3px}
+
+/* Projections */
+.proj-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--warm-grey);margin:16px 0 26px}
+.proj-col{background:var(--cream);padding:20px 18px}
+.proj-label{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:0.13em;text-transform:uppercase;color:var(--mid-grey);margin-bottom:12px;display:block}
+.proj-row{display:flex;justify-content:space-between;align-items:baseline;padding:5px 0;border-bottom:1px solid var(--warm-grey);font-size:12px}
+.proj-row:last-child{border-bottom:none}
+.proj-row .pk{color:#666}
+.proj-row .pv{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:400}
+.pv.bad{color:var(--accent)}.pv.ok{color:var(--gold)}.pv.good{color:var(--green)}
+
+/* Loss grid */
+.loss-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--warm-grey);margin:18px 0}
+.loss-item{background:var(--cream);padding:18px 20px}
+.loss-icon{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:300;color:var(--accent);margin-bottom:7px;display:block}
+.loss-title{font-family:'DM Sans',sans-serif;font-size:12.5px;font-weight:500;margin-bottom:5px}
+.loss-body{font-size:12px;color:#555;line-height:1.6}
+
+/* footer */
+.pfoot{margin-top:90px;padding-top:24px;border-top:1px solid var(--warm-grey);display:flex;justify-content:space-between;align-items:flex-end}
+.foot-brand{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:300;font-style:italic;color:var(--mid-grey)}
+.foot-meta{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:0.13em;text-transform:uppercase;color:var(--mid-grey);text-align:right;line-height:1.9}
+
+/* two-col */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:16px 0}
+
+/* disclaimer banner */
+.attribution-note{background:#0d0d0d;color:#b8b0a4;padding:10px 16px;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.1em;line-height:1.6;margin:16px 0;border-radius:2px}
+.attribution-note strong{color:#f0c070}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-brand">epoché</div>
+  <button class="tab-btn active" onclick="sw('exec',this)"><span class="tab-num">01</span>Executive Summary</button>
+  <button class="tab-btn" onclick="sw('strategy',this)"><span class="tab-num">02</span>Strategy Deep Dive</button>
+</nav>
+
+<!-- ══════════════════════════════════════
+     TAB 1 — EXECUTIVE SUMMARY
+══════════════════════════════════════ -->
+<div id="tab-exec" class="page active">
+<div class="ph">
+  <div class="ph-label">Paid Media Strategy · Confidential · May 2026</div>
+  <h1>Campaign <em>Gameplan</em></h1>
+  <div class="ph-sub">Full-funnel restructure across Meta Ads &amp; Google Ads — prepared by BrandRap</div>
+  <div class="ph-meta">
+    <div class="ph-meta-item"><label>Client</label><span>Epoché Studios — Anna Khoma</span></div>
+    <div class="ph-meta-item"><label>Report Date</label><span>May 5, 2026</span></div>
+    <div class="ph-meta-item"><label>Monthly Spend</label><span>~$25,000 USD</span></div>
+    <div class="ph-meta-item"><label>Revenue Target</label><span>$4M Gross / Year</span></div>
+  </div>
+</div>
+
+<!-- MARCH -->
+<div class="section">
+  <span class="stag">01 — March 2026</span>
+  <h2>March Analysis</h2>
+
+  <div class="phd">
+    <div class="pdot pdot-meta"></div>
+    <div class="pname">Meta Ads — March 1–31</div>
+  </div>
+
+  <div class="sg">
+    <div class="sc"><span class="sl">Total Spend</span><span class="sv bad">$15,093</span><span class="sn">~$487/day avg</span></div>
+    <div class="sc"><span class="sl">Reported Purchases</span><span class="sv bad">19</span><span class="sn">attributed by Meta pixel</span></div>
+    <div class="sc"><span class="sl">Blended CPA</span><span class="sv bad">$794</span><span class="sn">far above $100–120 target</span></div>
+    <div class="sc"><span class="sl">Total Impressions</span><span class="sv ok">316K</span><span class="sn">across all adsets</span></div>
+    <div class="sc"><span class="sl">Add to Carts</span><span class="sv ok">210+</span><span class="sn">high drop-off before checkout</span></div>
+    <div class="sc"><span class="sl">Active Adsets</span><span class="sv bad">22</span><span class="sn">no unified structure</span></div>
+  </div>
+
+  <div class="attribution-note">
+    <strong>⚠ Attribution note:</strong> Purchase figures reported here come from the Meta pixel and are subject to view-through attribution windows, cross-device tracking gaps, and Meta's modeled conversions. Actual purchases confirmed in Shopify will typically be lower. All purchase-based metrics (CPA, purchase count) should be read as directional signals, not absolute truth — particularly when comparing months or evaluating campaign-level ROAS.
+  </div>
+
+  <p>March was the first full month of paid activity at scale. The account was structured around a series of CBO campaigns using the <span class="mono">13.03_CBO</span> and <span class="mono">18.03_CBO</span> naming pattern — "LC" in most names likely refers to a specific content creator used as the ad creative source. Several experimental formats were tested in parallel: a quiz lead-gen campaign (<span class="mono">23.03_quiz_MS_CBO</span>), UGC video formats (<span class="mono">27.03_UGC_pushup_all_pieces</span>), audience segmentation tests (broad vs. female-only, 18–44, interests), and an influencer-content campaign (<span class="mono">26.03_CBO_LC_sets_Olichka_campaign</span>).</p>
+
+  <h4>Top & Bottom Performers — March Meta</h4>
+  <table class="dt">
+    <thead><tr><th>Campaign / Adset</th><th>Spend</th><th>Impr.</th><th>Clicks</th><th>ATC</th><th>Purchases*</th><th>Signal</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="mono">19.03_CBO_LC_bundle_top / 19.03_CBO_LC_bundle</td>
+        <td>$2,819</td><td>31,888</td><td>1,544</td><td>88</td>
+        <td><strong>9</strong></td><td><span class="badge b-warn">Best (CPA $313)</span></td>
+      </tr>
+      <tr>
+        <td class="mono">18.03_CBO_LC_sets_PP_MS / 18.03_CBO_LC_sets_PP_broad_MS</td>
+        <td>$2,687</td><td>106,317</td><td>10,964</td><td>52</td>
+        <td><strong>5</strong></td><td><span class="badge b-warn">High impressions, low conv.</span></td>
+      </tr>
+      <tr>
+        <td class="mono">13.03_CBO_LC_sets / 13.03_interests_sugg</td>
+        <td>$949</td><td>14,606</td><td>736</td><td>9</td>
+        <td><strong>2</strong></td><td><span class="badge b-warn">CPA $474</span></td>
+      </tr>
+      <tr>
+        <td class="mono">DT | purchace | segment 2 | TOF | 25/03 / wild USA $100</td>
+        <td>$382</td><td>4,338</td><td>320</td><td>3</td>
+        <td><strong>1</strong></td><td><span class="badge b-warn">CPA $382</span></td>
+      </tr>
+      <tr>
+        <td class="mono">26.03_CBO_LC_sets_Olichka_campaign</td>
+        <td>$1,028</td><td>77,218</td><td>12,099</td><td>1</td>
+        <td><strong>1</strong></td><td><span class="badge b-bad">$1,028 CPA — highest impr.</span></td>
+      </tr>
+      <tr>
+        <td class="mono">27.03_UGC_pushup_all_pieces</td>
+        <td>$931</td><td>27,674</td><td>4,003</td><td>10</td>
+        <td><strong>0</strong></td><td><span class="badge b-bad">High eng., 0 purchases</span></td>
+      </tr>
+      <tr>
+        <td class="mono">Test - 13.03_CBO_LC_sets_fem_only</td>
+        <td>$574</td><td>6,306</td><td>153</td><td>1</td>
+        <td><strong>0</strong></td><td><span class="badge b-bad">High CPM, 0 purchases</span></td>
+      </tr>
+      <tr>
+        <td class="mono">23.03_quiz_MS_CBO</td>
+        <td>$724</td><td>7,210</td><td>308</td><td>5</td>
+        <td><strong>0</strong></td><td><span class="badge b-bad">52 leads, 0 purchases</span></td>
+      </tr>
+    </tbody>
+  </table>
+  <small class="note">* Purchases as reported by Meta pixel. See attribution note above.</small>
+
+  <p><strong>Key observations from March:</strong> The best-performing campaign — <span class="mono">19.03_CBO_LC_bundle_top</span> — was centered around a bundle offer, confirming that bundled products outperform individual items even at this early stage. The <span class="mono">18.03_CBO_LC_sets_PP_MS</span> adset generated 106,317 impressions (the most of any adset that month) but at a very low click-to-purchase conversion, suggesting the creative was generating awareness but not intent. The quiz campaign generated 52 email leads with zero purchases — valuable for list-building but not for direct revenue. The UGC format generated strong engagement metrics but didn't convert, possibly due to landing page mismatch or product discovery positioning.</p>
+
+  <div class="phd">
+    <div class="pdot pdot-g"></div>
+    <div class="pname">Google Ads — March 1–31</div>
+  </div>
+
+  <div class="sg">
+    <div class="sc"><span class="sl">Total Spend</span><span class="sv ok">$2,638</span><span class="sn">6 active campaigns</span></div>
+    <div class="sc"><span class="sl">Reported Conversions</span><span class="sv bad">14</span><span class="sn">⚠ includes begin checkout events</span></div>
+    <div class="sc"><span class="sl">Actual Purchases (revised)</span><span class="sv bad">4</span><span class="sn">PMAX 3 + Brand Search 1</span></div>
+    <div class="sc"><span class="sl">PMAX Real CPA</span><span class="sv bad">$523</span><span class="sn">$1,568 / 3 purchases (not $131)</span></div>
+    <div class="sc"><span class="sl">Brand Search CPA</span><span class="sv ok">~$109</span><span class="sn">purchase-only, Mar+Apr combined</span></div>
+    <div class="sc"><span class="sl">Shopping Purchases</span><span class="sv bad">0</span><span class="sn">$357 spent, 0 purchases</span></div>
+  </div>
+
+  <div class="callout red">
+    <strong>⚠ Conversion tracking issue identified:</strong> The Google Ads account has two conversion actions firing simultaneously — <strong>Google Shopping App Purchase</strong> (actual purchase) and <strong>Google Shopping App Begin Checkout</strong> (checkout initiation only). Both were being counted together in the "conversions" column. The 14 conversions reported in March and 6 in April combine both actions. Across March and April combined, there were only <strong>7 actual purchases</strong> — not 20. Additionally, because a user who completes a purchase will typically fire <em>both</em> the checkout and purchase events in the same session, those 7 purchases are likely counted twice in the total — once as a checkout and once as a purchase. See the revised campaign table below.
+  </div>
+
+  <table class="dt">
+    <thead><tr><th>Campaign</th><th>Spend</th><th>Conv. (reported)</th><th>Purchases ✓</th><th>Begin Checkout</th><th>Real CPA (purchase)</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">13.03.26_promin.pmax_general_MC.en</td><td>$1,568</td><td>12</td><td><strong>3</strong></td><td>9</td><td><strong style="color:var(--accent)">$523</strong></td><td><span class="badge b-active">Active</span></td></tr>
+      <tr><td class="mono">13.03.26_promin.search_product.themes_MC.en</td><td>$319</td><td>0</td><td>0</td><td>0</td><td>—</td><td><span class="badge b-active">Active</span></td></tr>
+      <tr><td class="mono">18.03.26_promin.shopping_top.bid_manual.en</td><td>$357</td><td>0</td><td>0</td><td>0</td><td>—</td><td><span class="badge b-active">Active</span></td></tr>
+      <tr><td class="mono">13.03.26_promin.search_competitors.brands.en</td><td>$193</td><td>1</td><td>0</td><td>1</td><td>— (0 purchases)</td><td><span class="badge b-active">Active</span></td></tr>
+      <tr><td class="mono">13.03.26_promin.search_brand.en</td><td>$172</td><td>1</td><td><strong>1</strong></td><td>0</td><td><strong style="color:var(--gold)">$172</strong></td><td><span class="badge b-active">Active</span></td></tr>
+      <tr><td class="mono">20.03.26_promin.pmax_general_MC.en</td><td>$27</td><td>0</td><td>0</td><td>0</td><td>—</td><td><span class="badge b-active">Active</span></td></tr>
+    </tbody>
+  </table>
+  <small class="note">⚠ Purchases and Begin Checkout columns are now confirmed per-month from the conversion action breakdown. March total: 4 purchases (PMAX 3 + Brand 1) + 10 begin checkouts = 14 reported conversions ✓. Real CPA is calculated using purchases only.</small>
+
+  <p>March was the strongest Google month by total reported conversions — but the conversion tracking issue significantly changes the picture. The PMAX campaign (<span class="mono">13.03.26_promin.pmax_general_MC.en</span>) that appeared to deliver 12 conversions at $131 CPA was in fact generating 3 purchases and 9 begin-checkout events, putting the real purchase CPA at $523. The Competitors campaign spent $193 and produced only 1 begin-checkout event with 0 purchases. The Brand Search campaign generated 1 confirmed purchase at $172 CPA. The Shopping campaign spent $357 with no results of any kind.</p>
+</div>
+
+<hr class="rule">
+
+<!-- APRIL -->
+<div class="section">
+  <span class="stag">02 — April 2026</span>
+  <h2>April Analysis</h2>
+
+  <div class="phd">
+    <div class="pdot pdot-meta"></div>
+    <div class="pname">Meta Ads — April 1–30</div>
+  </div>
+
+  <div class="sg">
+    <div class="sc"><span class="sl">Total Spend</span><span class="sv bad">$23,179</span><span class="sn">April 1–30 only</span></div>
+    <div class="sc"><span class="sl">Reported Purchases</span><span class="sv bad">50</span><span class="sn">attributed by Meta pixel</span></div>
+    <div class="sc"><span class="sl">Blended CPA</span><span class="sv bad">$464</span><span class="sn">still 3.5–4× above target</span></div>
+    <div class="sc"><span class="sl">Best Campaign CPA</span><span class="sv win">$225</span><span class="sn">06.04_Prospecting_CBO (18 purchases)</span></div>
+    <div class="sc"><span class="sl">Worst CPA</span><span class="sv bad">$1,044</span><span class="sn">19.04_ABO_AK_cotton_briefs</span></div>
+    <div class="sc"><span class="sl">Active Campaigns</span><span class="sv bad">20+</span><span class="sn">no unified structure</span></div>
+  </div>
+
+  <div class="callout gold">
+    <strong>Data note — April vs 30-day pull:</strong> The previous analysis used a rolling 30-day window pulled on May 5, which included ~5 days of May data. The corrected April-only figures are: <strong>$23,179 spend / 50 purchases / $464 CPA</strong>. The difference (~$1,066 spend, 9 purchases) belongs to May — including spend from campaigns launched at end of April that were still running when the 30-day pull was taken.
+  </div>
+
+  <div class="attribution-note">
+    <strong>⚠ Attribution note:</strong> The reported jump from 19 purchases in March to 59 in April (+210%) may partially reflect a wider attribution window being applied, not purely an increase in actual sales. Shopify data shows 3–4 daily orders on average during this period. Cross-reference with Shopify order counts before drawing conclusions about purchase volume improvements.
+  </div>
+
+  <h4>Active Campaigns — April Meta</h4>
+  <table class="dt">
+    <thead><tr><th>Campaign</th><th>Spend</th><th>Purchases*</th><th>CPA*</th><th>ATC</th><th>Signal</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">06.04_Prospecting_CBO</td><td>$4,047</td><td>18</td><td><strong style="color:var(--gold)">$225</strong></td><td>45</td><td><span class="badge b-win">Best of month</span></td></tr>
+      <tr><td class="mono">06.04_ABO_AK_cotton_briefs --</td><td>$3,472</td><td>10</td><td>$347</td><td>32</td><td><span class="badge b-warn">Viable</span></td></tr>
+      <tr><td class="mono">ABO_USA_creo_test</td><td>$2,307</td><td>5</td><td>$461</td><td>26</td><td><span class="badge b-warn">Mixed adsets</span></td></tr>
+      <tr><td class="mono">19.04_ABO_AK_3for39</td><td>$1,340</td><td>3</td><td>$447</td><td>19</td><td><span class="badge b-bad">High CPA</span></td></tr>
+      <tr><td class="mono">19.04_ABO_AK_cotton_sets</td><td>$1,101</td><td>2</td><td>$550</td><td>7</td><td><span class="badge b-bad">High CPA</span></td></tr>
+      <tr><td class="mono">03.04_ribbed_bundles_ABO_AK</td><td>$1,078</td><td>2</td><td>$539</td><td>6</td><td><span class="badge b-bad">High CPA</span></td></tr>
+      <tr><td class="mono">19.04_ABO_AK_cotton_briefs</td><td>$1,044</td><td>1</td><td>$1,044</td><td>4</td><td><span class="badge b-bad">Bleeding</span></td></tr>
+      <tr><td class="mono">DT | purchace | TOF | 21/04</td><td>$1,011</td><td>2</td><td>$505</td><td>9</td><td><span class="badge b-bad">High CPA</span></td></tr>
+      <tr><td class="mono">17.04_ABO_AK_cotton_briefs (Would Pause)</td><td>$849</td><td>1</td><td>$849</td><td>15</td><td><span class="badge b-bad">Bleeding</span></td></tr>
+      <tr><td class="mono">DT | checkout | TOF | 16/04</td><td>$816</td><td>1</td><td>$816</td><td>3</td><td><span class="badge b-bad">Bleeding</span></td></tr>
+      <tr><td class="mono">09.04_ABO_top_ribbed_bundle</td><td>$815</td><td>1</td><td>$815</td><td>8</td><td><span class="badge b-bad">Bleeding</span></td></tr>
+      <tr><td class="mono">17.04_ABO_AK_cotton_briefs_2</td><td>$797</td><td>1</td><td>$797</td><td>4</td><td><span class="badge b-bad">Bleeding</span></td></tr>
+      <tr><td class="mono">DT | purchace | TOF | 11/04</td><td>$782</td><td>1</td><td>$782</td><td>2</td><td><span class="badge b-bad">Bleeding</span></td></tr>
+    </tbody>
+  </table>
+  <small class="note">* Purchases as reported by Meta pixel. See attribution note above.</small>
+
+  <div class="phd" style="margin-top:28px">
+    <div class="pdot pdot-g"></div>
+    <div class="pname">Google Ads — April 1–30</div>
+  </div>
+
+  <div class="sg">
+    <div class="sc"><span class="sl">Total Spend</span><span class="sv ok">$1,094</span><span class="sn">-59% vs March</span></div>
+    <div class="sc"><span class="sl">Reported Conversions</span><span class="sv bad">6</span><span class="sn">3 purchases + 3 begin checkouts</span></div>
+    <div class="sc"><span class="sl">Actual Purchases</span><span class="sv ok">3</span><span class="sn">Brand 2 + PMAX Packs 1</span></div>
+    <div class="sc"><span class="sl">Brand Search CTR</span><span class="sv win">40%</span><span class="sn">was 14.5% in March</span></div>
+    <div class="sc"><span class="sl">Brand Purchase CPA</span><span class="sv good">$78</span><span class="sn">$155 / 2 purchases</span></div>
+    <div class="sc"><span class="sl">Non-Brand Purchases</span><span class="sv bad">0</span><span class="sn">2 new campaigns, 0 results</span></div>
+  </div>
+
+  <table class="dt">
+    <thead><tr><th>Campaign</th><th>Spend</th><th>Conv. (reported)</th><th>Purchases ✓</th><th>Begin Checkout</th><th>Real CPA (purchase)</th><th>vs March</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">13.03.26_promin.search_brand.en</td><td>$155</td><td>5</td><td><strong>2</strong></td><td>3</td><td><strong style="color:var(--green)">$78</strong></td><td><span class="delta-up">↑ CTR 14%→40%, improved CPA</span></td></tr>
+      <tr><td class="mono">6.04.26_promin.pmax_packs_MC.en</td><td>$14</td><td>1</td><td><strong>1</strong></td><td>0</td><td><strong style="color:var(--green)">$14</strong></td><td><span class="badge b-new">New — 1 confirmed purchase</span></td></tr>
+      <tr><td class="mono">31.03.26_promin.pmax_general_MC.en</td><td>$237</td><td>0</td><td>0</td><td>0</td><td>—</td><td><span class="delta-down">↓ New PMAX, 0 results</span></td></tr>
+      <tr><td class="mono">13.03.26_promin.pmax_general_MC.en</td><td>$101</td><td>0</td><td>0</td><td>0</td><td>—</td><td><span class="delta-down">↓ March had 3 real purchases; Apr: 0</span></td></tr>
+      <tr><td class="mono">15.04.26_promin.search_cotton.brief.en</td><td>$200</td><td>0</td><td>0</td><td>0</td><td>—</td><td><span class="badge b-new">New → Paused</span></td></tr>
+      <tr><td class="mono">21.04.26_promin.pmax_single_MC.en</td><td>$213</td><td>0</td><td>0</td><td>0</td><td>—</td><td><span class="badge b-new">New → Paused</span></td></tr>
+      <tr><td class="mono">21.04.26_promin.search_cotton.brief.and.bundle.en</td><td>$158</td><td>0</td><td>0</td><td>0</td><td>—</td><td><span class="badge b-new">New → Paused</span></td></tr>
+    </tbody>
+  </table>
+  <small class="note">⚠ April confirmed: 3 purchases total (Brand Search 2 + PMAX Packs 1) + 3 begin checkouts = 6 reported conversions ✓. All values verified against per-month conversion action breakdown.</small>
+</div>
+
+<hr class="rule">
+
+<!-- MARCH → APRIL CHANGES -->
+<div class="section">
+  <span class="stag">03 — Month-Over-Month</span>
+  <h2>What Changed: March → April</h2>
+
+  <div class="month-grid">
+    <div class="month-col">
+      <span class="month-label">March 2026</span>
+      <div class="month-kpi"><span class="mk">Meta spend</span><span class="mv bad">$15,093</span></div>
+      <div class="month-kpi"><span class="mk">Meta purchases (attributed)</span><span class="mv bad">19</span></div>
+      <div class="month-kpi"><span class="mk">Meta blended CPA</span><span class="mv bad">$794</span></div>
+      <div class="month-kpi"><span class="mk">Google spend</span><span class="mv ok">$2,638</span></div>
+      <div class="month-kpi"><span class="mk">Google reported conv. ⚠</span><span class="mv bad">14</span></div>
+      <div class="month-kpi"><span class="mk">Google actual purchases</span><span class="mv bad">~3</span></div>
+      <div class="month-kpi"><span class="mk">Active adsets (Meta)</span><span class="mv bad">22</span></div>
+      <div class="month-kpi"><span class="mk">Brand Search CTR</span><span class="mv ok">14.5%</span></div>
+    </div>
+    <div class="month-col">
+      <span class="month-label">April 2026</span>
+      <div class="month-kpi"><span class="mk">Meta spend</span><span class="mv bad">$23,179 <span class="delta-down">(+54%)</span></span></div>
+      <div class="month-kpi"><span class="mk">Meta purchases (attributed)</span><span class="mv ok">50 <span class="delta-up">(+163%)*</span></span></div>
+      <div class="month-kpi"><span class="mk">Meta blended CPA</span><span class="mv ok">$464 <span class="delta-up">(-42%)</span></span></div>
+      <div class="month-kpi"><span class="mk">Google spend</span><span class="mv ok">$1,094 <span class="delta-down">(-59%)</span></span></div>
+      <div class="month-kpi"><span class="mk">Google reported conv. ⚠</span><span class="mv bad">6</span></div>
+      <div class="month-kpi"><span class="mk">Google actual purchases</span><span class="mv ok">3</span></div>
+      <div class="month-kpi"><span class="mk">Active campaigns (Meta)</span><span class="mv bad">20+ <span class="delta-neu">(fragmented)</span></span></div>
+      <div class="month-kpi"><span class="mk">Brand Search CTR</span><span class="mv good">40% <span class="delta-up">(+176%)</span></span></div>
+    </div>
+  </div>
+  <small class="note">* The +163% purchase increase (19→50) should be interpreted with caution — see the Meta attribution note above. Shopify-confirmed orders did not grow at the same rate. ⚠ Google "reported conv." rows include both Purchase and Begin Checkout actions combined — see Google sections above for purchase-only figures. Meta April figures reflect April 1–30 only; a previous 30-day rolling pull had included ~$1,066 of May spend and 9 additional May-attributed purchases.</small>
+
+  <div class="change-table">
+    <div class="ct-hd">Specific Changes: Campaigns Paused, Launched, or Altered</div>
+    <div class="ct-row hdr">
+      <div class="ct-cell">Campaign / Adset</div>
+      <div class="ct-cell">March Status</div>
+      <div class="ct-cell">April Change</div>
+      <div class="ct-cell">Direction</div>
+    </div>
+    <div class="ct-row">
+      <div class="ct-cell"><span class="mono">19.03_CBO_LC_bundle_top</span> (all adsets)</div>
+      <div class="ct-cell">Active — $3,806 total, 9 purchases</div>
+      <div class="ct-cell">Paused entirely in April. Replaced by <span class="mono">06.04_Prospecting_CBO</span></div>
+      <div class="ct-cell"><span class="badge b-paused">Paused</span></div>
+    </div>
+    <div class="ct-row">
+      <div class="ct-cell"><span class="mono">13.03_CBO_LC_sets</span> / <span class="mono">18.03_CBO_LC_sets_PP_MS</span></div>
+      <div class="ct-cell">Active — $6,584 total, 7 purchases</div>
+      <div class="ct-cell">Paused. The "LC_sets" family of campaigns was replaced in April with offer-specific campaigns</div>
+      <div class="ct-cell"><span class="badge b-paused">Paused</span></div>
+    </div>
+    <div class="ct-row">
+      <div class="ct-cell"><span class="mono">26.03_CBO_LC_sets_Olichka_campaign</span></div>
+      <div class="ct-cell">Active — $1,028, 1 purchase, 77K impressions</div>
+      <div class="ct-cell">Paused. High reach but $1,028 CPA and minimal commercial intent</div>
+      <div class="ct-cell"><span class="badge b-paused">Paused</span></div>
+    </div>
+    <div class="ct-row">
+      <div class="ct-cell"><span class="mono">23.03_quiz_MS_CBO</span></div>
+      <div class="ct-cell">Active — $724, 52 leads, 0 purchases</div>
+      <div class="ct-cell">Not continued in April. Lead gen format abandoned in favor of direct purchase objective</div>
+      <div class="ct-cell"><span class="badge b-paused">Paused</span></div>
+    </div>
+    <div class="ct-row">
+      <div class="ct-cell"><span class="mono">06.04_Prospecting_CBO</span></div>
+      <div class="ct-cell">Did not exist</div>
+      <div class="ct-cell">Launched April 6. Became the best-performing campaign of the month ($228 CPA, 21 purchases)</div>
+      <div class="ct-cell"><span class="badge b-new">Launched</span></div>
+    </div>
+    <div class="ct-row">
+      <div class="ct-cell"><span class="mono">ABO_USA_creo_test</span></div>
+      <div class="ct-cell">Did not exist</div>
+      <div class="ct-cell">Launched as a creative testing vehicle. 11 adsets inside, mixed results. Contains the top-performing <span class="mono">26.04_3-for-39_topcreo</span> adset</div>
+      <div class="ct-cell"><span class="badge b-new">Launched</span></div>
+    </div>
+    <div class="ct-row">
+      <div class="ct-cell"><span class="mono">13.03.26_promin.pmax_general_MC.en</span></div>
+      <div class="ct-cell">Active — $1,568 spend. Reported 12 conversions, confirmed as 3 purchases + 9 begin-checkout events. Real purchase CPA $523</div>
+      <div class="ct-cell">De-prioritized in April ($101 spend), produced 0 conversions of either type. March performance was already far weaker than reported — April confirms the signal was unreliable at this budget level</div>
+      <div class="ct-cell"><span class="badge b-bad">Degraded</span></div>
+    </div>
+    <div class="ct-row">
+      <div class="ct-cell"><span class="mono">13.03.26_promin.search_brand.en</span></div>
+      <div class="ct-cell">$172 spend, 1 confirmed purchase, 14.5% CTR</div>
+      <div class="ct-cell">Strong improvement in April: $155 spend, 2 confirmed purchases + 3 begin-checkout events (5 total reported), 40% CTR. Real purchase CPA improved from $172 → $78. The rising CTR signals growing organic brand recognition</div>
+      <div class="ct-cell"><span class="badge b-win">Improved</span></div>
+    </div>
+    <div class="ct-row">
+      <div class="ct-cell"><span class="mono">18.03.26_promin.shopping_top.bid_manual.en</span></div>
+      <div class="ct-cell">$357, 0 conversions</div>
+      <div class="ct-cell">Paused in April. No shopping equivalent launched as replacement</div>
+      <div class="ct-cell"><span class="badge b-paused">Paused</span></div>
+    </div>
+    <div class="ct-row">
+      <div class="ct-cell"><span class="mono">15.04.26_promin.search_cotton.brief.en</span><br><span class="mono">21.04.26_promin.search_cotton.brief.and.bundle.en</span></div>
+      <div class="ct-cell">Did not exist</div>
+      <div class="ct-cell">Two new non-brand search campaigns launched in mid-to-late April. Combined $358 spend, 0 conversions before being paused. Insufficient run time to evaluate fairly</div>
+      <div class="ct-cell"><span class="badge b-new">Launched → Paused</span></div>
+    </div>
+  </div>
+
+  <div class="callout gold">
+    <strong>The pattern:</strong> Month-over-month, the account is not building on what works — it's replacing everything. March's entire campaign set was scrapped and rebuilt in April. This prevents the algorithm from accumulating learning, makes historical comparison difficult, and means each month starts cold from an optimization standpoint. The new structure is designed to maintain a stable foundation of campaigns that scale — not restart.
+  </div>
+</div>
+
+<hr class="rule">
+
+<!-- CURRENT 7-DAY -->
+<div class="section">
+  <span class="stag">04 — Live Snapshot</span>
+  <h2>Last 7 Days (May 2026)</h2>
+
+  <div class="callout green">
+    <strong>Key finding:</strong> The <span class="mono">04.05_essential-cotton-bundle</span> adset — running inside both <span class="mono">06.04_Prospecting_CBO</span> and <span class="mono">ABO_USA_creo_test</span> — hit $54–56 CPA in the last 7 days. This is the only placement in the account performing at or below the $100–120 CPA target. It represents the clearest signal of what offer and creative combination is working right now.
+  </div>
+
+  <div class="sg">
+    <div class="sc"><span class="sl">Google Active Campaigns</span><span class="sv ok">1</span><span class="sn">brand search only</span></div>
+    <div class="sc"><span class="sl">Google 7d CPA</span><span class="sv win">$12</span><span class="sn">brand search only</span></div>
+    <div class="sc"><span class="sl">Best Meta Adset CPA</span><span class="sv win">$54</span><span class="sn">essential-cotton-bundle</span></div>
+    <div class="sc"><span class="sl">Worst Meta Adset CPA</span><span class="sv bad">$667</span><span class="sn">29.04.26_CBO_FerTest_Adv+_USA</span></div>
+  </div>
+
+  <table class="dt">
+    <thead><tr><th>Campaign / Adset</th><th>Spend (7d)</th><th>Impr.</th><th>Purchases*</th><th>CPA*</th><th>Signal</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">06.04_Prospecting_CBO / 04.05_essential-cotton-bundle</td><td>$113</td><td>801</td><td>2</td><td><strong style="color:var(--green)">$57</strong></td><td><span class="badge b-win">On-target</span></td></tr>
+      <tr><td class="mono">ABO_USA_creo_test / 04.05_essential-cotton-bundle</td><td>$109</td><td>1,361</td><td>2</td><td><strong style="color:var(--green)">$54</strong></td><td><span class="badge b-win">On-target</span></td></tr>
+      <tr><td class="mono">ABO_USA_creo_test / 26.04_3-for-39_topcreo</td><td>$713</td><td>5,968</td><td>3</td><td><strong style="color:var(--gold)">$238</strong></td><td><span class="badge b-warn">Viable</span></td></tr>
+      <tr><td class="mono">06.04_Prospecting_CBO / 06.06_Broad_Pack1</td><td>$1,146</td><td>6,454</td><td>4</td><td><strong style="color:var(--gold)">$286</strong></td><td><span class="badge b-warn">High spend</span></td></tr>
+      <tr><td class="mono">ABO_USA_creo_test / 26.04_bestsellers_topcreo</td><td>$616</td><td>12,142</td><td>1</td><td><strong style="color:var(--accent)">$616</strong></td><td><span class="badge b-bad">Bleeding</span></td></tr>
+      <tr><td class="mono">29.04.26_CBO_FerTest_Adv+_USA / USA_Women_24-65+</td><td>$667</td><td>6,022</td><td>1</td><td><strong style="color:var(--accent)">$667</strong></td><td><span class="badge b-bad">Bleeding</span></td></tr>
+      <tr><td class="mono">ABO_USA_creo_test / 04.05_essential-cotton-bundle-2</td><td>$120</td><td>1,059</td><td>0</td><td>—</td><td><span class="badge b-bad">No conv.</span></td></tr>
+      <tr><td class="mono">ABO_USA_creo_test / 04.05_homepage</td><td>$118</td><td>816</td><td>0</td><td>—</td><td><span class="badge b-bad">4 ATC, no purchase</span></td></tr>
+      <tr><td class="mono">13.03.26_promin.search_brand.en (Google)</td><td>$36</td><td>48</td><td>3</td><td><strong style="color:var(--green)">$12</strong></td><td><span class="badge b-win">Efficient</span></td></tr>
+    </tbody>
+  </table>
+  <small class="note">* Purchases as reported by respective platform pixels. See attribution note above.</small>
+</div>
+
+<hr class="rule">
+
+<!-- NEXT STEPS -->
+<div class="section">
+  <span class="stag">05 — Path Forward</span>
+  <h2>Next Steps</h2>
+
+  <ul class="ilist">
+    <li><span class="in gold">→</span><div><strong>Scale the <span class="mono">04.05_essential-cotton-bundle</span> adset.</strong> This is the only placement hitting the CPA target. Duplicate into the main CBO with increased budget and test 2–3 creative variants of the same offer. Do not change the offer — change the creative angle.</div></li>
+    <li><span class="in gold">→</span><div><strong>Pause <span class="mono">29.04.26_CBO_FerTest_Adv+_USA</span> and <span class="mono">26.04_bestsellers_topcreo</span>.</strong> These two adsets combined spent $1,283 in the last 7 days for 2 purchases at $641 average CPA. That budget redirected to the essential-cotton-bundle adset would project 23+ purchases at the $54 CPA.</div></li>
+    <li><span class="in gold">→</span><div><strong>Launch a dedicated BOF retargeting campaign.</strong> Audiences: ATC 7d + initiate checkout 7d. Small daily budget ($20–30). The data shows consistent ATC events across adsets with few completing to purchase — these are the warmest possible buyers and there is currently no campaign recovering them.</div></li>
+    <li><span class="in gold">→</span><div><strong>Consolidate Meta account management.</strong> All campaigns should follow the naming convention defined in Tab 02. Campaigns running under different naming systems should be documented, handed off, and paused systematically — not immediately without a review.</div></li>
+    <li><span class="in gold">→</span><div><strong>Fix Google Ads conversion tracking before relaunching non-brand search.</strong> The account currently counts both <em>Google Shopping App Purchase</em> and <em>Google Shopping App Begin Checkout</em> as conversions — inflating reported numbers by up to 3×. Bidding strategies (especially Smart Bidding and PMAX) optimize toward whichever conversions are flagged as primary. If begin-checkout is included, the algorithm optimizes for checkout initiations, not purchases. Begin Checkout should be set as a secondary conversion only. Once corrected, rebuild non-brand search campaigns under the new structure. Keep <span class="mono">13.03.26_promin.search_brand.en</span> active throughout.</div></li>
+    <li><span class="in gold">→</span><div><strong>Pre-load May 15 drop campaigns.</strong> Teaser-phase campaigns should go live 10–14 days before the launch, separate from the evergreen campaigns, following the naming convention outlined in Tab 02. Each launch gets its own campaign, archived after 30 days.</div></li>
+    <li><span class="in gold">→</span><div><strong>Address site conversion in parallel.</strong> Mobile PageSpeed at 72% creates a ceiling on achievable CPA regardless of campaign structure. Paid optimizations and site improvements need to move simultaneously — CPA targets below $120 require a site CVR of at least 1.5–2%.</div></li>
+  </ul>
+</div>
+
+<div class="pfoot">
+  <div class="foot-brand">epoché</div>
+  <div class="foot-meta">Prepared by BrandRap · May 2026<br>Confidential — Not for Distribution</div>
+</div>
+</div><!-- /tab-exec -->
+
+
+<!-- ══════════════════════════════════════
+     TAB 2 — STRATEGY DEEP DIVE
+══════════════════════════════════════ -->
+<div id="tab-strategy" class="page">
+<div class="ph">
+  <div class="ph-label">Strategy Deep Dive · May 2026</div>
+  <h1>New <em>Structure</em><br>&amp; Rationale</h1>
+  <div class="ph-sub">Funnel architecture, current vs. proposed comparison, naming system, projections, and cost of status quo</div>
+</div>
+
+<!-- META FUNNEL -->
+<div class="section">
+  <span class="stag">01 — Meta Ads</span>
+  <h2>The New Meta Architecture</h2>
+
+  <p>The current Meta account operates without a funnel. Every active campaign targets cold audiences simultaneously, with no systematic distinction between someone who has never heard of Epoché, someone who visited the site last week, and someone who left a product in their cart yesterday. These three people require entirely different messages, offers, and creative approaches — treating them identically wastes budget and degrades algorithm signal.</p>
+  <p>The new structure introduces three distinct stages, each with a defined audience pool, creative language, offer logic, and budget allocation. Below is a direct comparison between how the account is currently structured and how each funnel stage will be built.</p>
+
+  <!-- TOF -->
+  <h3>Top of Funnel (TOF) — Cold Prospecting</h3>
+  <p>The TOF stage targets people who have no prior interaction with Epoché. The goal is not to sell immediately — it is to reach the right person with the right first impression and generate a purchase from those who are ready, while building an audience of people who will respond to retargeting later.</p>
+
+  <div class="funnel-compare">
+    <div class="fc-col">
+      <div class="fc-hd current">Current TOF — What Exists</div>
+      <div class="fc-body">
+        <div class="fc-stage">
+          <span class="fc-stage-label tof">Structure</span>
+          <div class="fc-stage-title">Fragmented, no shared logic</div>
+          <ul class="fc-list">
+            <li>20+ adsets across multiple campaigns, all targeting cold audiences</li>
+            <li>Mix of CBO and ABO campaigns running simultaneously with overlapping audiences</li>
+            <li>Multiple naming conventions: <span class="mono">06.04_ABO_AK_*</span>, <span class="mono">DT | purchace | *</span>, <span class="mono">ABO_USA_creo_test</span>, <span class="mono">29.04.26_CBO_FerTest_*</span></li>
+            <li>No shared creative strategy across campaigns</li>
+          </ul>
+        </div>
+        <div class="fc-stage">
+          <span class="fc-stage-label tof">Audiences</span>
+          <div class="fc-stage-title">Duplicated &amp; overlapping</div>
+          <ul class="fc-list">
+            <li><span class="mono">06.06_Broad_Pack1</span>: broad, no restriction</li>
+            <li><span class="mono">USA_Women_24-65+_Benefits+Bundle Test</span>: broad with age/gender layer</li>
+            <li><span class="mono">26.04_bestsellers_topcreo</span>: broad</li>
+            <li><span class="mono">26.04_3-for-39_topcreo</span>: broad</li>
+            <li>Multiple campaigns hitting the same audience pool simultaneously — Meta must bid against itself</li>
+          </ul>
+        </div>
+        <div class="fc-stage">
+          <span class="fc-stage-label tof">Offers &amp; Creative</span>
+          <div class="fc-stage-title">Untested mix</div>
+          <ul class="fc-list">
+            <li>Bundle packs, single items, 3-for-39, cotton briefs — all running at once with no winner identified</li>
+            <li>Creative formats mixed inside same campaigns (static, video, UGC)</li>
+            <li>No structured creative testing protocol — winning creative not isolated</li>
+          </ul>
+        </div>
+        <div class="fc-budget none">❌ No budget logic. Spend distributed reactively across all adsets.</div>
+      </div>
+    </div>
+    <div class="fc-col">
+      <div class="fc-hd proposed">Proposed TOF — New Structure</div>
+      <div class="fc-body">
+        <div class="fc-stage">
+          <span class="fc-stage-label tof">Structure</span>
+          <div class="fc-stage-title">1 CBO + 1 ABO creative test</div>
+          <ul class="fc-list">
+            <li>1 primary CBO campaign — Meta self-optimizes budget across 2–3 adsets</li>
+            <li>1 separate ABO campaign for creative testing — equal budget per adset, clean data per creative</li>
+            <li>Naming convention: <span class="mono">[MMDD]_META_CBO_TOF_[Audience]_[Offer]</span></li>
+            <li>Single operator managing both — no overlapping audiences across accounts</li>
+          </ul>
+        </div>
+        <div class="fc-stage">
+          <span class="fc-stage-label tof">Audiences</span>
+          <div class="fc-stage-title">3 non-overlapping adsets in CBO</div>
+          <ul class="fc-list">
+            <li>Adset 1: Broad — no demographic restriction. Let Meta find the buyer</li>
+            <li>Adset 2: Interest stack — fashion, lingerie, self-care, wellness, lifestyle</li>
+            <li>Adset 3: Lookalike — built from purchaser list as it grows (Phase 2)</li>
+            <li>All adsets exclude existing customers (180d) and current retargeting audiences</li>
+          </ul>
+        </div>
+        <div class="fc-stage">
+          <span class="fc-stage-label tof">Offers &amp; Creative</span>
+          <div class="fc-stage-title">Validated offers first, new tests second</div>
+          <ul class="fc-list">
+            <li>Hero offer: Essential Cotton Bundle (confirmed $54 CPA in last 7 days)</li>
+            <li>Secondary: 3-for-39 entry offer (viable at $238 CPA — requires site CVR improvement to scale)</li>
+            <li>Creative: UGC video, product lifestyle statics, direct-response format</li>
+            <li>New creatives tested in ABO → promoted to CBO when CPA is proven</li>
+          </ul>
+        </div>
+        <div class="fc-budget tof-bg">✓ ~70% of Meta budget · ~$560/day starting allocation</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOF -->
+  <h3>Middle of Funnel (MOF) — Warm Consideration</h3>
+  <p>The MOF stage targets people who have already shown interest in Epoché — they watched a video, visited the site, engaged with a post — but haven't purchased. These people know the brand. The goal is to deepen their trust, overcome objections, and bring them closer to a decision. They need different messaging than cold audiences: less about discovery, more about reasons to believe.</p>
+
+  <div class="funnel-compare">
+    <div class="fc-col">
+      <div class="fc-hd current">Current MOF — What Exists</div>
+      <div class="fc-body">
+        <div class="fc-stage">
+          <span class="fc-stage-label mof">Structure</span>
+          <div class="fc-stage-title">Effectively none</div>
+          <ul class="fc-list">
+            <li>One retargeting campaign exists: <span class="mono">BAU_RTG_USA</span> — but it spent only $130.60 in the last 30 days (0.5% of total Meta spend)</li>
+            <li>The adset inside (<span class="mono">RTG 180 days Add To Card + 45D Purchase Exclusion</span>) targets ATC events from the last 180 days — too broad a window to be impactful</li>
+            <li>0 purchases attributed in last 30 days from this campaign</li>
+          </ul>
+        </div>
+        <div class="fc-stage">
+          <span class="fc-stage-label mof">Audiences</span>
+          <div class="fc-stage-title">Underbuilt</div>
+          <ul class="fc-list">
+            <li>Only ATC from 180d is being retargeted — a very long window that mixes warm and cold users</li>
+            <li>No IG engager retargeting</li>
+            <li>No website visitor retargeting (30–90d)</li>
+            <li>No video view retargeting</li>
+          </ul>
+        </div>
+        <div class="fc-stage">
+          <span class="fc-stage-label mof">Creative</span>
+          <div class="fc-stage-title">Not defined</div>
+          <ul class="fc-list">
+            <li>No dedicated MOF creative — the same prospecting creatives are being served to warm audiences</li>
+            <li>No social proof, testimonial, or trust-building content in any active campaign</li>
+          </ul>
+        </div>
+        <div class="fc-budget none">❌ &lt;1% of budget. Effectively unaddressed.</div>
+      </div>
+    </div>
+    <div class="fc-col">
+      <div class="fc-hd proposed">Proposed MOF — New Structure</div>
+      <div class="fc-body">
+        <div class="fc-stage">
+          <span class="fc-stage-label mof">Structure</span>
+          <div class="fc-stage-title">1 ABO campaign, 2–3 adsets</div>
+          <ul class="fc-list">
+            <li>Campaign name: <span class="mono">[MMDD]_META_ABO_MOF_Warm30d_SocProof</span></li>
+            <li>Separate from prospecting — different audience pool, different creative language</li>
+            <li>Objective: Purchase (same as TOF — Meta will optimize for the same outcome but against a warmer audience)</li>
+            <li>Excludes: purchasers last 180d (don't waste impressions on people who already converted)</li>
+          </ul>
+        </div>
+        <div class="fc-stage">
+          <span class="fc-stage-label mof">Audiences</span>
+          <div class="fc-stage-title">Layered by recency and signal strength</div>
+          <ul class="fc-list">
+            <li>Adset 1: Website visitors 30–90d (product or collection pages)</li>
+            <li>Adset 2: Instagram engagers 30d (post engagement, profile visit, story swipe)</li>
+            <li>Adset 3: Video viewers 50%+ from the last 30 days</li>
+            <li>All three excluded from TOF campaigns to prevent audience overlap</li>
+          </ul>
+        </div>
+        <div class="fc-stage">
+          <span class="fc-stage-label mof">Creative</span>
+          <div class="fc-stage-title">Trust and reason-to-buy</div>
+          <ul class="fc-list">
+            <li>UGC testimonials and reviews — "this is what real customers say"</li>
+            <li>Product detail: fabric quality, sizing, comfort — answering objections</li>
+            <li>Brand story: why epoché, what makes it different</li>
+            <li>No hard-sell messaging — this audience is already aware</li>
+          </ul>
+        </div>
+        <div class="fc-budget mof-bg">✓ ~20% of Meta budget · ~$160/day starting allocation</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOF -->
+  <h3>Bottom of Funnel (BOF) — Hot Conversion</h3>
+  <p>BOF targets the people who were closest to buying — they added to cart, initiated checkout, or visited a product page in the last 7 days. These are not cold discovery audiences. They already know exactly what they want. The job of BOF is to remove the final objection or create a reason to act now rather than later.</p>
+
+  <div class="funnel-compare">
+    <div class="fc-col">
+      <div class="fc-hd current">Current BOF — What Exists</div>
+      <div class="fc-body">
+        <div class="fc-stage">
+          <span class="fc-stage-label bof">Structure</span>
+          <div class="fc-stage-title">Absent</div>
+          <ul class="fc-list">
+            <li>No dedicated BOF campaign active in the last 7 days</li>
+            <li><span class="mono">BAU_RTG_USA</span> uses a 180-day ATC window — too broad to qualify as BOF</li>
+            <li><span class="mono">DT | purchace | BOF | 16/04</span> ran briefly with $283 spend and 0 purchases before stopping</li>
+            <li>The account is sending roughly $800/day in traffic to the site with no system to recover the people who add to cart and leave</li>
+          </ul>
+        </div>
+        <div class="fc-stage">
+          <span class="fc-stage-label bof">Audience</span>
+          <div class="fc-stage-title">Not defined</div>
+          <ul class="fc-list">
+            <li>ATC from 180d is the closest thing — but this includes people who added to cart 5 months ago and have likely moved on</li>
+            <li>No 7-day ATC audience built or active</li>
+            <li>No initiate-checkout audience built or active</li>
+          </ul>
+        </div>
+        <div class="fc-stage">
+          <span class="fc-stage-label bof">Cost of absence</span>
+          <div class="fc-stage-title">Quantifiable daily loss</div>
+          <ul class="fc-list">
+            <li>The data shows 10+ ATC events per major adset per week</li>
+            <li>Industry benchmark: BOF retargeting converts at 3–5× the rate of cold prospecting</li>
+            <li>With no BOF campaign active, every cart abandoner exits the funnel with zero follow-up</li>
+          </ul>
+        </div>
+        <div class="fc-budget none">❌ Zero. The highest-intent audience is receiving zero paid follow-up.</div>
+      </div>
+    </div>
+    <div class="fc-col">
+      <div class="fc-hd proposed">Proposed BOF — New Structure</div>
+      <div class="fc-body">
+        <div class="fc-stage">
+          <span class="fc-stage-label bof">Structure</span>
+          <div class="fc-stage-title">1 ABO campaign, 1–2 tight adsets</div>
+          <ul class="fc-list">
+            <li>Campaign name: <span class="mono">[MMDD]_META_ABO_BOF_ATC7d_Recovery</span></li>
+            <li>Strict 7-day recency window — longer windows dilute the signal with less-intent users</li>
+            <li>Small daily budget — BOF audiences are small but highly efficient</li>
+            <li>Excludes: purchasers 180d</li>
+          </ul>
+        </div>
+        <div class="fc-stage">
+          <span class="fc-stage-label bof">Audience</span>
+          <div class="fc-stage-title">Tightest possible recency</div>
+          <ul class="fc-list">
+            <li>Adset 1: ATC last 7 days + initiate checkout last 7 days (combined)</li>
+            <li>Adset 2 (Phase 2): Product page viewers last 3 days only — higher intent signals</li>
+            <li>Audience excluded from all TOF and MOF campaigns</li>
+            <li>Frequency cap: 2–3 per week — BOF should be present, not overwhelming</li>
+          </ul>
+        </div>
+        <div class="fc-stage">
+          <span class="fc-stage-label bof">Creative &amp; Offer</span>
+          <div class="fc-stage-title">Urgency without desperation</div>
+          <ul class="fc-list">
+            <li>"You left something behind" direct reminder creative</li>
+            <li>Offer: 10% welcome discount if the customer hasn't used it yet</li>
+            <li>Or: free shipping messaging if applicable</li>
+            <li>No heavy discounting — brand positioning must be protected</li>
+            <li>Creative rotation every 7–10 days to avoid fatigue (small audience)</li>
+          </ul>
+        </div>
+        <div class="fc-budget bof-bg">✓ ~10% of Meta budget · ~$80/day starting allocation</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- META PROPOSED LIST -->
+  <h4 style="margin-top:30px">Proposed Campaign List — Meta</h4>
+  <div class="prop-block">
+    <div class="prop-hd"><span>Meta Ads · Full Campaign Structure</span><span class="ph-note">~$800/day starting · scale as CPA targets are met</span></div>
+    <div class="prop-row mg prop-sub"><div class="pc">Stage</div><div class="pc">Campaign Name</div><div class="pc">Description</div><div class="pc" style="text-align:right">Budget</div></div>
+    <div class="prop-row mg">
+      <div class="pc"><span class="pill pill-tof">TOF</span></div>
+      <div class="pc"><div class="pn">0505_META_CBO_TOF<br>_Broad_BundlePack</div></div>
+      <div class="pc"><div class="pd">Primary prospecting CBO. 3 adsets: Broad, Interest, Lookalike. Hero offer: essential cotton bundle. Meta optimizes budget between adsets automatically. Winning adsets scale; losing adsets get less budget without manual intervention.</div></div>
+      <div class="pc"><div class="pb">$500/d</div></div>
+    </div>
+    <div class="prop-row mg">
+      <div class="pc"><span class="pill pill-tof">TOF</span></div>
+      <div class="pc"><div class="pn">0505_META_ABO_TOF<br>_Broad_CreoTest</div></div>
+      <div class="pc"><div class="pd">Creative testing sandbox. Broad targeting, equal budget per adset ($20/d each). Max 5 adsets active at once. Winning creatives (below $150 CPA after 5 days) get moved to main CBO. Losing creatives paused.</div></div>
+      <div class="pc"><div class="pb">$100/d</div></div>
+    </div>
+    <div class="prop-row mg">
+      <div class="pc"><span class="pill pill-tof">TOF</span></div>
+      <div class="pc"><div class="pn">0505_META_ABO_TOF<br>_Interest_3for39</div></div>
+      <div class="pc"><div class="pd">Interest-targeted prospecting for the 3-for-39 offer. Targets: fashion, lingerie, wellness, self-care. Lower-barrier offer for price-conscious discovery. Separate from main CBO to isolate offer performance.</div></div>
+      <div class="pc"><div class="pb">$150/d</div></div>
+    </div>
+    <div class="prop-row mg">
+      <div class="pc"><span class="pill pill-mof">MOF</span></div>
+      <div class="pc"><div class="pn">0505_META_ABO_MOF<br>_Warm30d_SocProof</div></div>
+      <div class="pc"><div class="pd">Warm retargeting. Audiences: IG engagers 30d + website visitors 30–90d + video viewers 50%+. Creative: UGC testimonials, product detail, brand story. Excluded from all TOF campaigns.</div></div>
+      <div class="pc"><div class="pb">$30/d</div></div>
+    </div>
+    <div class="prop-row mg">
+      <div class="pc"><span class="pill pill-bof">BOF</span></div>
+      <div class="pc"><div class="pn">0505_META_ABO_BOF<br>_ATC7d_Recovery</div></div>
+      <div class="pc"><div class="pd">Hot retargeting. ATC + initiate checkout last 7 days. Urgency-led creative. Offer: 10% welcome if unused. Excluded from TOF and MOF. Frequency cap 3/week. Creative refreshed every 7–10 days.</div></div>
+      <div class="pc"><div class="pb">$20/d</div></div>
+    </div>
+    <div class="prop-row mg">
+      <div class="pc"><span class="pill pill-tof">TOF</span></div>
+      <div class="pc"><div class="pn">[MMDD]_META_CBO_TOF<br>_Broad_[DropName]</div></div>
+      <div class="pc"><div class="pd">Drop launch template. Activated 10–14 days before each product launch. Week 1: teaser creative (awareness). Launch day onward: conversion creative. Archived after 30 days. Each drop gets its own campaign to isolate results.</div></div>
+      <div class="pc"><div class="pb">TBD/drop</div></div>
+    </div>
+  </div>
+</div>
+
+<hr class="rule">
+
+<!-- GOOGLE STRATEGY -->
+<div class="section">
+  <span class="stag">02 — Google Ads</span>
+  <h2>The New Google Architecture</h2>
+
+  <p>Google Ads serves a fundamentally different role than Meta. Meta reaches people who weren't thinking about Epoché and introduces the brand. Google captures people who are already actively searching for what Epoché sells. These are high-intent buyers — they typed "cotton briefs women" or "ribbed underwear set" into a search bar and are looking for a solution right now.</p>
+  <p>The current Google account skipped the foundational steps and attempted to run PMAX campaigns before the account had conversion data to learn from. The result was predictable: millions of irrelevant impressions, near-zero conversions, and wasted budget. The new approach follows a strict phased rollout, building from intent-capture foundations upward.</p>
+
+  <div class="prop-block">
+    <div class="prop-hd"><span>Google Ads · Phased Campaign Structure</span><span class="ph-note">$100–165/day Phase 1 → scale as conversion data accumulates</span></div>
+    <div class="prop-row gg prop-sub"><div class="pc">Type</div><div class="pc">Campaign Name</div><div class="pc">Description &amp; Rationale</div><div class="pc" style="text-align:right">Budget</div></div>
+
+    <div class="prop-row gg">
+      <div class="pc"><span class="pill pill-brand">Brand</span><br><span style="font-size:9px;color:var(--mid-grey);font-family:'DM Mono',monospace">Phase 1</span></div>
+      <div class="pc"><div class="pn">0505_GAD_SRCH<br>_Brand_US_en</div></div>
+      <div class="pc"><div class="pd">Rename <span class="mono">13.03.26_promin.search_brand.en</span> to this convention. Keep all settings — it's generating $12 CPA conversions in the last 7 days and 40% CTR. Captures searches for "epoché", "epoche studios", "epoche lingerie". Exact and phrase match only. This campaign protects the brand from competitors bidding on the name and captures the warmest possible search intent.</div></div>
+      <div class="pc"><div class="pb">$15/d</div></div>
+    </div>
+
+    <div class="prop-row gg">
+      <div class="pc"><span class="pill pill-nb">Non-Brand</span><br><span style="font-size:9px;color:var(--mid-grey);font-family:'DM Mono',monospace">Phase 1</span></div>
+      <div class="pc"><div class="pn">0505_GAD_SRCH<br>_NB_Cotton_US_en</div></div>
+      <div class="pc"><div class="pd">High-intent category searches: "cotton briefs women", "ribbed cotton underwear", "soft cotton lingerie", "women's brief set". Exact and phrase match. Negative keywords: cheap, discount, wholesale, bulk, free. Landing page: bundle product page — not the homepage. Ad copy leads with fabric quality and brand positioning, not price. Previous attempts (<span class="mono">15.04.26_promin.search_cotton.brief.en</span>) were paused before accumulating enough data — these campaigns need 14–21 days minimum to evaluate fairly.</div></div>
+      <div class="pc"><div class="pb">$50/d</div></div>
+    </div>
+
+    <div class="prop-row gg">
+      <div class="pc"><span class="pill pill-nb">Non-Brand</span><br><span style="font-size:9px;color:var(--mid-grey);font-family:'DM Mono',monospace">Phase 1</span></div>
+      <div class="pc"><div class="pn">0505_GAD_SRCH<br>_NB_Bundle_US_en</div></div>
+      <div class="pc"><div class="pd">Bundle-specific searches: "underwear bundle women", "lingerie pack", "bra and underwear set", "cotton underwear gift set". Separate from the cotton/material-led campaign to isolate which keyword intent converts better. Directs to bundle landing page. Budget modest until conversion data exists.</div></div>
+      <div class="pc"><div class="pb">$30/d</div></div>
+    </div>
+
+    <div class="prop-row gg">
+      <div class="pc"><span class="pill pill-nb">Competitor</span><br><span style="font-size:9px;color:var(--mid-grey);font-family:'DM Mono',monospace">Phase 2</span></div>
+      <div class="pc"><div class="pn">0505_GAD_SRCH<br>_Competitor_US_en</div></div>
+      <div class="pc"><div class="pd">Bid on competitor brand keywords — brands in the same positioning tier (Wear Nala, similar disruptive lingerie brands). Ad copy: direct comparison of value, not price. Reach in-market buyers already aware of the category. Note: requires careful messaging — cannot make claims that can't be substantiated. Phase 2 only after Phase 1 campaigns prove site CVR.</div></div>
+      <div class="pc"><div class="pb">$20/d · Ph.2</div></div>
+    </div>
+
+    <div class="prop-row gg">
+      <div class="pc"><span class="pill pill-shop">Shopping</span><br><span style="font-size:9px;color:var(--mid-grey);font-family:'DM Mono',monospace">Phase 2</span></div>
+      <div class="pc"><div class="pn">0505_GAD_SHOP<br>_Bestsellers_US_en</div></div>
+      <div class="pc"><div class="pd">Standard Shopping — top-performing SKUs only (ribbed cotton brief sets, Slow Morning Sets). Product titles restructured to lead with material and quality: <em>"Ribbed Cotton Brief Set – 3 Pack | epoché"</em>. Negative keyword list: cheap, discount, plus-size (if not targeting). Custom labels by product margin tier. Requires 30+ site conversions/month before launching — Shopping needs CVR data to spend efficiently.</div></div>
+      <div class="pc"><div class="pb">$30/d · Ph.2</div></div>
+    </div>
+
+    <div class="prop-row gg">
+      <div class="pc"><span class="pill pill-pmax">PMax</span><br><span style="font-size:9px;color:var(--mid-grey);font-family:'DM Mono',monospace">Phase 3</span></div>
+      <div class="pc"><div class="pn">0505_GAD_PMAX<br>_Bundles_US_en</div></div>
+      <div class="pc"><div class="pd">Performance Max only after 60+ site conversions/month and strong asset groups. Asset groups segmented by product line (briefs, sets, bras). Separate campaign from Shopping to prevent cannibalization. PMAX launched without conversion history — as happened in March with <span class="mono">13.03.26_promin.pmax_general_MC.en</span> — defaults to cheap traffic, not buyer traffic. Phase 3 is not a timeline, it's a threshold: when the data exists, PMax gets added. Not before.</div></div>
+      <div class="pc"><div class="pb">Phase 3 only</div></div>
+    </div>
+  </div>
+
+  <div class="callout gold">
+    <strong>Why the previous Shopping campaigns failed — and what to do differently.</strong> The previous team paused Shopping because of price-visible listings where cheaper competitors dominate. This is a real problem — but abandoning Shopping entirely is not the solution. The fix is intent filtering: target keywords where the searcher is looking for quality, not price ("soft cotton brief set" rather than "cheap underwear"), and optimize product titles to communicate value before the price is seen. The previous campaign (<span class="mono">18.03.26_promin.shopping_top.bid_manual.en</span>) used top-bid manual strategy without any of these filters — it competed on price by default.
+  </div>
+</div>
+
+<hr class="rule">
+
+<!-- NAMING -->
+<div class="section">
+  <span class="stag">03 — Naming Convention</span>
+  <h2>Why Naming Matters &amp; How It Works</h2>
+
+  <p>A naming convention is not administrative overhead. It is the operational infrastructure that makes everything else in a paid media account possible at scale. Without it, every performance question requires manually reading each campaign name. Reporting becomes a translation exercise. New team members spend hours decoding what was built before them. Bulk edits break because there's no filter logic to rely on. Launches get messy because no one agrees on what a campaign is supposed to be called.</p>
+
+  <p>Epoché is currently running campaigns named <span class="mono">06.04_ABO_AK_cotton_briefs --</span>, <span class="mono">DT | purchace | TOF | 21/04</span>, <span class="mono">ABO_USA_creo_test</span>, and <span class="mono">29.04.26_CBO_FerTest_Adv+_USA</span> — all inside the same account, all targeting cold audiences. From the name alone, it is impossible to determine what the offer is for most of these, who is managing it, what the creative strategy is, or whether it's been proven or is still being tested. The naming convention below solves all of this at the moment a campaign is created.</p>
+
+  <div class="callout blue">
+    <strong>The rule:</strong> Every campaign, ad set, and ad created from this point forward follows these formulas. No exceptions. Names that don't follow the convention will be flagged and renamed before they go live. If a campaign can't be named properly, it shouldn't be running yet.
+  </div>
+
+  <h3>Meta Ads — Naming Convention</h3>
+
+  <div class="naming-box">
+    <span class="nlabel">Campaign Level Formula</span>
+    <div class="naming-formula">[MMDD]_META_[BudgetType]_[FunnelStage]_[AudienceType]_[OfferID]</div>
+    <div class="nex">
+      <span class="hl">0505</span>_META_<span class="hl2">CBO</span>_<span class="hl">TOF</span>_<span class="hl2">Broad</span>_<span class="hl">BundlePack</span><br>
+      <span class="hl">0515</span>_META_<span class="hl2">ABO</span>_<span class="hl">TOF</span>_<span class="hl2">Broad</span>_<span class="hl">May15Drop</span><br>
+      <span class="hl">0505</span>_META_<span class="hl2">ABO</span>_<span class="hl">BOF</span>_<span class="hl2">ATC7d</span>_<span class="hl">Recovery</span>
+    </div>
+  </div>
+
+  <div class="naming-anatomy">
+    <div class="na-hd">What Each Part of the Campaign Name Means</div>
+    <div class="na-row sub"><div class="na-cell">Field</div><div class="na-cell">Example Values</div><div class="na-cell">Why It Matters</div></div>
+    <div class="na-row"><div class="na-cell"><div class="nc">[MMDD]</div></div><div class="na-cell"><span class="mono">0505</span>, <span class="mono">0515</span>, <span class="mono">1115</span></div><div class="na-cell"><div class="nd">Launch date of the campaign. Makes it possible to instantly see how old a campaign is, when it started accumulating data, and when it should be evaluated or archived. Without this, old test campaigns stay alive indefinitely.</div></div></div>
+    <div class="na-row"><div class="na-cell"><div class="nc">[BudgetType]</div></div><div class="na-cell"><span class="mono">CBO</span>, <span class="mono">ABO</span></div><div class="na-cell"><div class="nd">CBO (Campaign Budget Optimization) means Meta distributes budget across adsets automatically. ABO (Ad Set Budget) means each adset has a fixed budget — used for testing where you need equal exposure per variant. Knowing this at the campaign level prevents misinterpreting results from mismatched budget logic.</div></div></div>
+    <div class="na-row"><div class="na-cell"><div class="nc">[FunnelStage]</div></div><div class="na-cell"><span class="mono">TOF</span>, <span class="mono">MOF</span>, <span class="mono">BOF</span></div><div class="na-cell"><div class="nd">Immediately identifies where in the customer journey this campaign operates. TOF (Top of Funnel) = cold prospecting. MOF (Middle of Funnel) = warm retargeting. BOF (Bottom of Funnel) = hot cart abandoner recovery. This single field makes it possible to filter the account by funnel stage in seconds and prevents audiences from being confused across stages.</div></div></div>
+    <div class="na-row"><div class="na-cell"><div class="nc">[AudienceType]</div></div><div class="na-cell"><span class="mono">Broad</span>, <span class="mono">Interest</span>, <span class="mono">Warm30d</span>, <span class="mono">ATC7d</span>, <span class="mono">Lookalike</span></div><div class="na-cell"><div class="nd">Describes the targeting approach. Combined with FunnelStage, this answers "who is seeing this ad?" without opening the campaign. This is critical for diagnosing audience overlap — if two campaigns both say "Broad" and both say "TOF", that's a duplication signal. If one is "Broad" and the other is "Interest", they are distinct and intentional.</div></div></div>
+    <div class="na-row"><div class="na-cell"><div class="nc">[OfferID]</div></div><div class="na-cell"><span class="mono">BundlePack</span>, <span class="mono">3for39</span>, <span class="mono">SingleBrief</span>, <span class="mono">May15Drop</span></div><div class="na-cell"><div class="nd">The specific offer or creative concept this campaign is driving traffic toward. This makes it possible to see, at a glance, how each offer is performing across funnel stages and audience types — and to identify which offer to scale and which to retire.</div></div></div>
+  </div>
+
+  <div class="naming-box">
+    <span class="nlabel">Ad Set Level Formula</span>
+    <div class="naming-formula">[AudienceType]_[AudienceDetail]_[DailyBudget]</div>
+    <div class="nex">
+      <span class="hl">Broad</span>_<span class="hl2">Women2565_USA</span>_<span class="hl">150d</span><br>
+      <span class="hl">Interest</span>_<span class="hl2">Fashion+Wellness</span>_<span class="hl">50d</span><br>
+      <span class="hl">Retarget</span>_<span class="hl2">ATC7d_USA</span>_<span class="hl">20d</span>
+    </div>
+  </div>
+
+  <div class="naming-anatomy">
+    <div class="na-hd">What Each Part of the Ad Set Name Means</div>
+    <div class="na-row sub"><div class="na-cell">Field</div><div class="na-cell">Example Values</div><div class="na-cell">Why It Matters</div></div>
+    <div class="na-row"><div class="na-cell"><div class="nc">[AudienceType]</div></div><div class="na-cell"><span class="mono">Broad</span>, <span class="mono">Interest</span>, <span class="mono">Retarget</span>, <span class="mono">Lookalike</span></div><div class="na-cell"><div class="nd">Repeats the audience category from the campaign level, but at the adset level where the actual targeting is configured. Makes bulk-editing and filtering by targeting type immediate.</div></div></div>
+    <div class="na-row"><div class="na-cell"><div class="nc">[AudienceDetail]</div></div><div class="na-cell"><span class="mono">Women2565_USA</span>, <span class="mono">Fashion+Wellness</span>, <span class="mono">ATC7d_USA</span></div><div class="na-cell"><div class="nd">Describes the specific parameters within that audience type: the demographic layer, the interest categories, the retargeting window, the geographic restriction. Without this, two "Broad" adsets look identical and you can't tell from the name what's different between them.</div></div></div>
+    <div class="na-row"><div class="na-cell"><div class="nc">[DailyBudget]</div></div><div class="na-cell"><span class="mono">150d</span>, <span class="mono">50d</span>, <span class="mono">20d</span></div><div class="na-cell"><div class="nd">For ABO campaigns, the daily budget is in the name. This means when reviewing a list of adsets, you can immediately see the spend allocation without clicking into each one. Particularly important when comparing performance against budget to identify under- and over-invested adsets.</div></div></div>
+  </div>
+
+  <div class="naming-box">
+    <span class="nlabel">Ad Level Formula</span>
+    <div class="naming-formula">[CreativeFormat]_[Concept]_[Version]</div>
+    <div class="nex">
+      <span class="hl">UGC</span>_<span class="hl2">CottonBriefUnbox</span>_<span class="hl">v1</span><br>
+      <span class="hl">Static</span>_<span class="hl2">BundlePack3for39</span>_<span class="hl">v2</span><br>
+      <span class="hl">Video</span>_<span class="hl2">BrandStoryEditorial</span>_<span class="hl">v1</span><br>
+      <span class="hl">Carousel</span>_<span class="hl2">AllPiecesCollection</span>_<span class="hl">v3</span>
+    </div>
+  </div>
+
+  <div class="naming-anatomy">
+    <div class="na-hd">What Each Part of the Ad Name Means</div>
+    <div class="na-row sub"><div class="na-cell">Field</div><div class="na-cell">Example Values</div><div class="na-cell">Why It Matters</div></div>
+    <div class="na-row"><div class="na-cell"><div class="nc">[CreativeFormat]</div></div><div class="na-cell"><span class="mono">UGC</span>, <span class="mono">Static</span>, <span class="mono">Video</span>, <span class="mono">Carousel</span>, <span class="mono">Story</span></div><div class="na-cell"><div class="nd">The format of the creative asset. When analyzing which creative format drives the best CPA, this field enables instant filtering across all campaigns. You can answer "do UGC videos outperform static images?" without manually reviewing every ad.</div></div></div>
+    <div class="na-row"><div class="na-cell"><div class="nc">[Concept]</div></div><div class="na-cell"><span class="mono">CottonBriefUnbox</span>, <span class="mono">BrandStoryEditorial</span>, <span class="mono">3for39Offer</span></div><div class="na-cell"><div class="nd">A short descriptor of what the creative is about — the offer or the angle. This makes it possible to understand what's working creatively without watching every video. It also makes briefing new creative variants easy: "we need 3 versions of <span class="mono">CottonBriefUnbox</span>" is a clear brief.</div></div></div>
+    <div class="na-row"><div class="na-cell"><div class="nc">[Version]</div></div><div class="na-cell"><span class="mono">v1</span>, <span class="mono">v2</span>, <span class="mono">v3</span></div><div class="na-cell"><div class="nd">Version number. Prevents the situation where multiple variants of the same concept exist with no way to tell them apart. When v1 is paused and v2 is running, the version field tells you exactly which iteration survived testing.</div></div></div>
+  </div>
+
+  <h3 style="margin-top:32px">Google Ads — Naming Convention</h3>
+
+  <div class="naming-box">
+    <span class="nlabel">Campaign Level Formula</span>
+    <div class="naming-formula">[MMDD]_GAD_[CampaignType]_[KeywordTheme]_[Geo]_[Lang]</div>
+    <div class="nex">
+      <span class="hl">0505</span>_GAD_<span class="hl2">SRCH</span>_<span class="hl">Brand</span>_<span class="hl2">US</span>_<span class="hl">en</span><br>
+      <span class="hl">0505</span>_GAD_<span class="hl2">SRCH</span>_<span class="hl">NB_CottonBriefs</span>_<span class="hl2">US</span>_<span class="hl">en</span><br>
+      <span class="hl">0515</span>_GAD_<span class="hl2">SHOP</span>_<span class="hl">Bestsellers</span>_<span class="hl2">US</span>_<span class="hl">en</span><br>
+      <span class="hl">0601</span>_GAD_<span class="hl2">PMAX</span>_<span class="hl">Bundles</span>_<span class="hl2">US</span>_<span class="hl">en</span>
+    </div>
+  </div>
+
+  <div class="naming-anatomy">
+    <div class="na-hd">What Each Part of the Google Campaign Name Means</div>
+    <div class="na-row sub"><div class="na-cell">Field</div><div class="na-cell">Example Values</div><div class="na-cell">Why It Matters</div></div>
+    <div class="na-row"><div class="na-cell"><div class="nc">[MMDD]</div></div><div class="na-cell"><span class="mono">0505</span></div><div class="na-cell"><div class="nd">Launch date. Same logic as Meta — allows aging of campaigns and proper evaluation windows. A non-brand search campaign needs 14–21 days to accumulate meaningful data. The date tells you when the clock started.</div></div></div>
+    <div class="na-row"><div class="na-cell"><div class="nc">[CampaignType]</div></div><div class="na-cell"><span class="mono">SRCH</span>, <span class="mono">SHOP</span>, <span class="mono">PMAX</span>, <span class="mono">DISP</span></div><div class="na-cell"><div class="nd">The Google campaign type. Critical for performance analysis — SRCH, SHOP, and PMAX operate on completely different mechanisms and should never be compared directly. Filtering by type instantly separates these in any reporting view.</div></div></div>
+    <div class="na-row"><div class="na-cell"><div class="nc">[KeywordTheme]</div></div><div class="na-cell"><span class="mono">Brand</span>, <span class="mono">NB_CottonBriefs</span>, <span class="mono">Bestsellers</span>, <span class="mono">Competitor</span></div><div class="na-cell"><div class="nd">The intent category or product focus of this campaign. For search campaigns, this defines which keyword group is being served. For Shopping, it defines which product tier. This field answers "what is this campaign trying to capture?" without opening it.</div></div></div>
+    <div class="na-row"><div class="na-cell"><div class="nc">[Geo]</div></div><div class="na-cell"><span class="mono">US</span>, <span class="mono">CA</span>, <span class="mono">AU</span>, <span class="mono">Global</span></div><div class="na-cell"><div class="nd">Geographic target. As Epoché expands globally (planned within weeks), geo becomes essential for isolating performance by market. A campaign named without geo cannot be easily separated from a campaign targeting a different country with the same keywords.</div></div></div>
+    <div class="na-row"><div class="na-cell"><div class="nc">[Lang]</div></div><div class="na-cell"><span class="mono">en</span>, <span class="mono">fr</span>, <span class="mono">pt</span></div><div class="na-cell"><div class="nd">Language target. Ensures that when international campaigns are added, the same keyword theme in different languages are clearly separated and not accidentally grouped.</div></div></div>
+  </div>
+
+  <div class="naming-box">
+    <span class="nlabel">Ad Group Level Formula (Search)</span>
+    <div class="naming-formula">[MatchType]_[KeywordTheme]</div>
+    <div class="nex">
+      <span class="hl">Exact</span>_<span class="hl2">CottonBriefs</span> &nbsp;·&nbsp; <span class="hl">Phrase</span>_<span class="hl2">UnderwearBundle</span> &nbsp;·&nbsp; <span class="hl">Exact</span>_<span class="hl2">RibbedUnderwear</span>
+    </div>
+  </div>
+
+  <div class="callout blue">
+    <strong>Why match types get their own ad group:</strong> In Google Search, Exact match and Phrase match keywords serve different search queries and should be in separate ad groups. Mixing match types in one ad group makes it impossible to understand which level of specificity is driving conversions, and makes bid adjustments inaccurate. This is a foundational Google Ads principle that was not followed in the previous account structure.
+  </div>
+
+  <h4 style="margin-top:24px">Reference Tables</h4>
+  <div class="two-col">
+    <div>
+      <table class="dt">
+        <thead><tr><th>Meta Code</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">TOF</td><td>Top of Funnel — Cold Prospecting</td></tr>
+          <tr><td class="mono">MOF</td><td>Middle of Funnel — Warm Retargeting</td></tr>
+          <tr><td class="mono">BOF</td><td>Bottom of Funnel — Cart Abandoner Recovery</td></tr>
+          <tr><td class="mono">CBO</td><td>Campaign Budget Optimization</td></tr>
+          <tr><td class="mono">ABO</td><td>Ad Set Budget Optimization</td></tr>
+          <tr><td class="mono">BundlePack</td><td>Essential Cotton Bundle offer</td></tr>
+          <tr><td class="mono">3for39</td><td>3 briefs for $39 entry offer</td></tr>
+          <tr><td class="mono">[DropName]</td><td>Named after the product launch, e.g. May15Drop</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <table class="dt">
+        <thead><tr><th>Google Code</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">SRCH</td><td>Search Campaign</td></tr>
+          <tr><td class="mono">SHOP</td><td>Standard Shopping</td></tr>
+          <tr><td class="mono">PMAX</td><td>Performance Max</td></tr>
+          <tr><td class="mono">DISP</td><td>Display / Remarketing</td></tr>
+          <tr><td class="mono">NB_</td><td>Non-Brand (prefix for keyword theme)</td></tr>
+          <tr><td class="mono">Brand</td><td>Brand search — exact and phrase match</td></tr>
+          <tr><td class="mono">Exact</td><td>Exact match keyword ad group</td></tr>
+          <tr><td class="mono">Phrase</td><td>Phrase match keyword ad group</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<hr class="rule">
+
+<!-- WHAT WE'RE LOSING -->
+<div class="section">
+  <span class="stag">04 — Cost of Status Quo</span>
+  <h2>What the Current Setup Is Costing</h2>
+
+  <div class="loss-grid">
+    <div class="loss-item">
+      <span class="loss-icon">$</span>
+      <div class="loss-title">~$7,000–9,000/month in provably non-performing spend</div>
+      <div class="loss-body">In the last 7 days alone: <span class="mono">29.04.26_CBO_FerTest_Adv+_USA</span> spent $667 for 1 purchase and <span class="mono">26.04_bestsellers_topcreo</span> spent $616 for 1 purchase. At scale, these patterns represent $7K–9K/month in spend at CPAs 5–8× above target — budget that should be consolidated behind adsets with proven conversion signals.</div>
+    </div>
+    <div class="loss-item">
+      <span class="loss-icon">∅</span>
+      <div class="loss-title">Every cart abandoner exits with zero follow-up</div>
+      <div class="loss-body">The account data shows 10+ ATC events per major adset per week. There is currently no active BOF campaign recovering these users. <span class="mono">BAU_RTG_USA</span> (the only retargeting campaign) uses a 180-day window and generated 0 purchases in 30 days at $130 spend. Every day without a proper BOF campaign is another day where the warmest buyers — people who reached the cart — leave without a structured recovery attempt.</div>
+    </div>
+    <div class="loss-item">
+      <span class="loss-icon">≠</span>
+      <div class="loss-title">The algorithm cannot learn from fragmented signal</div>
+      <div class="loss-body">Meta's optimization requires 50+ purchase events per week per campaign to exit the learning phase. With 59 total purchases in April spread across 20+ campaigns, no single campaign crossed this threshold. The result is that every campaign runs in "Learning Limited" mode indefinitely — higher CPMs, less efficient delivery, and degraded results for the same spend. Consolidation to 4–6 campaigns concentrates signal and allows the algorithm to exit learning and optimize.</div>
+    </div>
+    <div class="loss-item">
+      <span class="loss-icon">⟳</span>
+      <div class="loss-title">Full account reset every month — no compounding learning</div>
+      <div class="loss-body">March's entire campaign set was built, run, and then abandoned in April. April's campaigns are now being replaced in May. Each monthly reset means the algorithm starts cold, historical creative data is not leveraged, and audience warm-up must begin again from zero. The new structure maintains a stable foundation of campaigns that scale incrementally rather than restart completely.</div>
+    </div>
+    <div class="loss-item">
+      <span class="loss-icon">⏱</span>
+      <div class="loss-title">May 15 drop without a tested campaign infrastructure</div>
+      <div class="loss-body">The upcoming double launch is a significant revenue opportunity. Without pre-built drop campaign templates, naming conventions, and a teaser-phase strategy, the launch will be managed reactively. Previous drops were launched without a structured paid component — and Black Friday, while strong, was heavily discounted and benefited from favorable Meta auction conditions that don't apply to mid-year launches.</div>
+    </div>
+    <div class="loss-item">
+      <span class="loss-icon">⚡</span>
+      <div class="loss-title">High-intent Google searches going to competitors</div>
+      <div class="loss-body">Searches for "ribbed cotton brief set", "cotton underwear women", and "lingerie bundle" are happening daily. All Google non-brand campaigns are paused. The brand search campaign (<span class="mono">13.03.26_promin.search_brand.en</span>) only captures people who already know Epoché by name. Everyone searching for the product category — the most commercially valuable search intent — is currently reaching competitor brand results. At $80/day in non-brand spend, Google Search should be generating additional purchases at sub-$100 CPA once site conversion rate is stable.</div>
+    </div>
+  </div>
+</div>
+
+<div class="pfoot">
+  <div class="foot-brand">epoché</div>
+  <div class="foot-meta">Prepared by BrandRap · May 2026<br>Strategy Deep Dive — Confidential</div>
+</div>
+</div><!-- /tab-strategy -->
+
+<script>
+function sw(id,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
