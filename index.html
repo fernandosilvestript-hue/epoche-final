@@ -201,7 +201,7 @@ table.dt tr:last-child td{border-bottom:none}
 .prop-row{display:grid;border-bottom:1px solid var(--warm-grey)}
 .prop-row:last-child{border-bottom:none}
 .mg{grid-template-columns:48px 240px 1fr 80px}
-.gg{grid-template-columns:56px 230px 1fr 90px}
+.gg{grid-template-columns:80px 200px 1fr 52px}
 .pc{padding:10px 15px;border-right:1px solid var(--warm-grey);font-size:12px;vertical-align:top}
 .pc:last-child{border-right:none}
 .pc .pn{font-family:'DM Mono',monospace;font-size:10px;line-height:1.55;color:var(--ink)}
@@ -264,6 +264,29 @@ table.dt tr:last-child td{border-bottom:none}
 /* disclaimer banner */
 .attribution-note{background:#0d0d0d;color:#b8b0a4;padding:10px 16px;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.1em;line-height:1.6;margin:16px 0;border-radius:2px}
 .attribution-note strong{color:#f0c070}
+
+/* ── BRIEF TAB ── */
+.brief-card{border:1px solid var(--warm-grey);margin-bottom:40px;background:var(--cream)}
+.brief-card-hd{background:var(--ink);color:var(--cream);padding:15px 22px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.brief-num{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.18em;text-transform:uppercase;color:var(--mid-grey);flex-shrink:0}
+.brief-campaign-name{font-family:'DM Mono',monospace;font-size:13px;color:#f0c070;word-break:break-all;flex:1}
+.brief-platform{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:0.12em;text-transform:uppercase;padding:3px 7px;border-radius:2px;flex-shrink:0}
+.bp-meta{background:rgba(24,119,242,0.25);color:#8ab4f8}
+.bp-google{background:rgba(234,67,53,0.25);color:#f28b82}
+.brief-body{display:grid;grid-template-columns:190px 1fr}
+.brief-label{padding:12px 16px;font-family:'DM Mono',monospace;font-size:8.5px;letter-spacing:0.13em;text-transform:uppercase;color:var(--mid-grey);background:#f5f2ec;border-bottom:1px solid var(--warm-grey);border-right:1px solid var(--warm-grey);display:flex;align-items:flex-start}
+.brief-value{padding:11px 17px;font-size:13px;color:var(--ink);border-bottom:1px solid var(--warm-grey);line-height:1.65}
+.brief-label.last,.brief-value.last{border-bottom:none}
+.brief-value ul{list-style:none;margin:0;padding:0}
+.brief-value ul li{padding-left:12px;position:relative;margin-bottom:4px;font-size:13px;line-height:1.6}
+.brief-value ul li::before{content:'—';position:absolute;left:0;color:var(--mid-grey);font-size:9px;top:3px}
+.copy-line{font-family:'DM Sans',sans-serif;font-size:12.5px;background:#f5f2ec;border:1px solid var(--warm-grey);padding:6px 10px;border-radius:2px;margin-bottom:4px;display:block;line-height:1.5}
+.copy-line:last-child{margin-bottom:0}
+.char-count{font-family:'DM Mono',monospace;font-size:8px;color:var(--mid-grey);margin-left:5px}
+.brief-goal{padding:13px 22px;font-size:13px;font-style:italic;color:var(--ink);border-top:2px solid var(--ink);background:#f5f2ec;line-height:1.6}
+.brief-goal strong{font-style:normal;font-weight:500;color:var(--accent)}
+.bsec{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--mid-grey);margin:48px 0 16px;display:block;padding-bottom:10px;border-bottom:1px solid var(--warm-grey)}
+.bsec:first-child{margin-top:0}
 </style>
 </head>
 <body>
@@ -272,6 +295,8 @@ table.dt tr:last-child td{border-bottom:none}
   <div class="nav-brand">epoché</div>
   <button class="tab-btn active" onclick="sw('exec',this)"><span class="tab-num">01</span>Executive Summary</button>
   <button class="tab-btn" onclick="sw('strategy',this)"><span class="tab-num">02</span>Strategy Deep Dive</button>
+  <button class="tab-btn" onclick="sw('briefs',this)"><span class="tab-num">03</span>Campaign Briefs</button>
+  <button class="tab-btn" onclick="sw('revised',this)"><span class="tab-num">04</span>Revised Gameplan</button>
 </nav>
 
 <!-- ══════════════════════════════════════
@@ -633,7 +658,7 @@ table.dt tr:last-child td{border-bottom:none}
     <li><span class="in gold">→</span><div><strong>Pause <span class="mono">29.04.26_CBO_FerTest_Adv+_USA</span> and <span class="mono">26.04_bestsellers_topcreo</span>.</strong> These two adsets combined spent $1,283 in the last 7 days for 2 purchases at $641 average CPA. That budget redirected to the essential-cotton-bundle adset would project 23+ purchases at the $54 CPA.</div></li>
     <li><span class="in gold">→</span><div><strong>Launch a dedicated BOF retargeting campaign.</strong> Audiences: ATC 7d + initiate checkout 7d. Small daily budget ($20–30). The data shows consistent ATC events across adsets with few completing to purchase — these are the warmest possible buyers and there is currently no campaign recovering them.</div></li>
     <li><span class="in gold">→</span><div><strong>Consolidate Meta account management.</strong> All campaigns should follow the naming convention defined in Tab 02. Campaigns running under different naming systems should be documented, handed off, and paused systematically — not immediately without a review.</div></li>
-    <li><span class="in gold">→</span><div><strong>Fix Google Ads conversion tracking before relaunching non-brand search.</strong> The account currently counts both <em>Google Shopping App Purchase</em> and <em>Google Shopping App Begin Checkout</em> as conversions — inflating reported numbers by up to 3×. Bidding strategies (especially Smart Bidding and PMAX) optimize toward whichever conversions are flagged as primary. If begin-checkout is included, the algorithm optimizes for checkout initiations, not purchases. Begin Checkout should be set as a secondary conversion only. Once corrected, rebuild non-brand search campaigns under the new structure. Keep <span class="mono">13.03.26_promin.search_brand.en</span> active throughout.</div></li>
+    <li><span class="in gold">→</span><div><strong>Assign differentiated conversion values to Google Ads conversion actions.</strong> Both <em>Google Shopping App Purchase</em> and <em>Google Shopping App Begin Checkout</em> should remain active as primary conversions — with the volume of purchase events still low, removing Begin Checkout would leave Smart Bidding with too little signal to optimize efficiently. The fix is to assign distinct values: Purchase receives a higher value (e.g., 1.0 or the actual order value), and Begin Checkout receives a lower value (e.g., 0.2). This way the algorithm understands that a purchase is worth more than a checkout initiation, optimizes accordingly, and still benefits from the volume that checkout events provide. Once purchase volume is consistently higher, the transition to Purchase-only bidding can be made cleanly.</div></li>
     <li><span class="in gold">→</span><div><strong>Pre-load May 15 drop campaigns.</strong> Teaser-phase campaigns should go live 10–14 days before the launch, separate from the evergreen campaigns, following the naming convention outlined in Tab 02. Each launch gets its own campaign, archived after 30 days.</div></li>
     <li><span class="in gold">→</span><div><strong>Address site conversion in parallel.</strong> Mobile PageSpeed at 72% creates a ceiling on achievable CPA regardless of campaign structure. Paid optimizations and site improvements need to move simultaneously — CPA targets below $120 require a site CVR of at least 1.5–2%.</div></li>
   </ul>
@@ -738,7 +763,7 @@ table.dt tr:last-child td{border-bottom:none}
             <li>New creatives tested in ABO → promoted to CBO when CPA is proven</li>
           </ul>
         </div>
-        <div class="fc-budget tof-bg">✓ ~70% of Meta budget · ~$560/day starting allocation</div>
+        <div class="fc-budget tof-bg">✓ Primary prospecting — 3 campaigns: CBO BundlePack, ABO CreoTest, ABO Interest 3for39</div>
       </div>
     </div>
   </div>
@@ -814,7 +839,7 @@ table.dt tr:last-child td{border-bottom:none}
             <li>No hard-sell messaging — this audience is already aware</li>
           </ul>
         </div>
-        <div class="fc-budget mof-bg">✓ ~20% of Meta budget · ~$160/day starting allocation</div>
+        <div class="fc-budget mof-bg">✓ 1 ABO campaign · 3 separate adsets evaluated independently — website visitors, IG engagers, video viewers</div>
       </div>
     </div>
   </div>
@@ -892,7 +917,7 @@ table.dt tr:last-child td{border-bottom:none}
             <li>Creative rotation every 7–10 days to avoid fatigue (small audience)</li>
           </ul>
         </div>
-        <div class="fc-budget bof-bg">✓ ~10% of Meta budget · ~$80/day starting allocation</div>
+        <div class="fc-budget bof-bg">✓ 1 ABO campaign · single adset combining ATC 7d + initiate checkout 7d</div>
       </div>
     </div>
   </div>
@@ -900,43 +925,43 @@ table.dt tr:last-child td{border-bottom:none}
   <!-- META PROPOSED LIST -->
   <h4 style="margin-top:30px">Proposed Campaign List — Meta</h4>
   <div class="prop-block">
-    <div class="prop-hd"><span>Meta Ads · Full Campaign Structure</span><span class="ph-note">~$800/day starting · scale as CPA targets are met</span></div>
-    <div class="prop-row mg prop-sub"><div class="pc">Stage</div><div class="pc">Campaign Name</div><div class="pc">Description</div><div class="pc" style="text-align:right">Budget</div></div>
+    <div class="prop-hd"><span>Meta Ads · Full Campaign Structure</span><span class="ph-note">5 campaigns · see Tab 03 for full briefs</span></div>
+    <div class="prop-row mg prop-sub"><div class="pc">Stage</div><div class="pc">Campaign Name</div><div class="pc">Description</div><div class="pc" style="text-align:right">Brief</div></div>
     <div class="prop-row mg">
       <div class="pc"><span class="pill pill-tof">TOF</span></div>
       <div class="pc"><div class="pn">0505_META_CBO_TOF<br>_Broad_BundlePack</div></div>
-      <div class="pc"><div class="pd">Primary prospecting CBO. 3 adsets: Broad, Interest, Lookalike. Hero offer: essential cotton bundle. Meta optimizes budget between adsets automatically. Winning adsets scale; losing adsets get less budget without manual intervention.</div></div>
-      <div class="pc"><div class="pb">$500/d</div></div>
+      <div class="pc"><div class="pd">Primary prospecting CBO. 3 adsets: Broad (Women 25–55, US), Interest stack (fashion, lingerie, wellness), Lookalike from purchaser list (Phase 2). Hero offer: essential cotton bundle. Meta self-optimizes budget allocation between adsets. Proven winners from the ABO creative test are promoted into this campaign as new adsets.</div></div>
+      <div class="pc"><div class="pb">01</div></div>
     </div>
     <div class="prop-row mg">
       <div class="pc"><span class="pill pill-tof">TOF</span></div>
       <div class="pc"><div class="pn">0505_META_ABO_TOF<br>_Broad_CreoTest</div></div>
-      <div class="pc"><div class="pd">Creative testing sandbox. Broad targeting, equal budget per adset ($20/d each). Max 5 adsets active at once. Winning creatives (below $150 CPA after 5 days) get moved to main CBO. Losing creatives paused.</div></div>
-      <div class="pc"><div class="pb">$100/d</div></div>
+      <div class="pc"><div class="pd">Creative testing sandbox. Broad targeting, equal fixed budget per adset. Max 5 adsets active at once — one variable changes per test (same audience, different creative). Three creative formats tested simultaneously: UGC talking-head, editorial reel, before/after. Winners promoted to the CBO. Non-performers paused when spend reaches 2× CPA target without a qualifying result.</div></div>
+      <div class="pc"><div class="pb">02</div></div>
     </div>
     <div class="prop-row mg">
       <div class="pc"><span class="pill pill-tof">TOF</span></div>
       <div class="pc"><div class="pn">0505_META_ABO_TOF<br>_Interest_3for39</div></div>
-      <div class="pc"><div class="pd">Interest-targeted prospecting for the 3-for-39 offer. Targets: fashion, lingerie, wellness, self-care. Lower-barrier offer for price-conscious discovery. Separate from main CBO to isolate offer performance.</div></div>
-      <div class="pc"><div class="pb">$150/d</div></div>
+      <div class="pc"><div class="pd">Interest-targeted prospecting for the 3-for-39 entry offer. 2 adsets: Fashion &amp; Lifestyle (Women 25–45) and Wellness &amp; Self-care (Women 25–50). Tests whether a price-led entry offer converts interest audiences more efficiently than the bundle-first approach in the CBO. Audience pool is separate from Brief 01 via custom exclusion.</div></div>
+      <div class="pc"><div class="pb">03</div></div>
     </div>
     <div class="prop-row mg">
       <div class="pc"><span class="pill pill-mof">MOF</span></div>
       <div class="pc"><div class="pn">0505_META_ABO_MOF<br>_Warm30d_SocProof</div></div>
-      <div class="pc"><div class="pd">Warm retargeting. Audiences: IG engagers 30d + website visitors 30–90d + video viewers 50%+. Creative: UGC testimonials, product detail, brand story. Excluded from all TOF campaigns.</div></div>
-      <div class="pc"><div class="pb">$30/d</div></div>
+      <div class="pc"><div class="pd">Warm retargeting ABO. 3 separate adsets evaluated independently: website visitors 30–90d, IG engagers 30d, video viewers 50%+ last 30d. Adsets are kept separate — not combined — so each audience source can be assessed individually. Creative: social proof, reviews, product detail. All adsets exclude purchasers 180d and are excluded from TOF campaigns.</div></div>
+      <div class="pc"><div class="pb">04</div></div>
     </div>
     <div class="prop-row mg">
       <div class="pc"><span class="pill pill-bof">BOF</span></div>
       <div class="pc"><div class="pn">0505_META_ABO_BOF<br>_ATC7d_Recovery</div></div>
-      <div class="pc"><div class="pd">Hot retargeting. ATC + initiate checkout last 7 days. Urgency-led creative. Offer: 10% welcome if unused. Excluded from TOF and MOF. Frequency cap 3/week. Creative refreshed every 7–10 days.</div></div>
-      <div class="pc"><div class="pb">$20/d</div></div>
+      <div class="pc"><div class="pd">Cart abandoner recovery. Single adset: ATC last 7 days + initiate checkout last 7 days combined. Frequency cap 3/week. Creative: warm cart reminder, welcome discount variant if applicable. Rotated every 7–10 days. Excludes purchasers 180d. Excluded from all TOF and MOF campaigns.</div></div>
+      <div class="pc"><div class="pb">05</div></div>
     </div>
     <div class="prop-row mg">
       <div class="pc"><span class="pill pill-tof">TOF</span></div>
       <div class="pc"><div class="pn">[MMDD]_META_CBO_TOF<br>_Broad_[DropName]</div></div>
-      <div class="pc"><div class="pd">Drop launch template. Activated 10–14 days before each product launch. Week 1: teaser creative (awareness). Launch day onward: conversion creative. Archived after 30 days. Each drop gets its own campaign to isolate results.</div></div>
-      <div class="pc"><div class="pb">TBD/drop</div></div>
+      <div class="pc"><div class="pd">Drop launch template. Activated 10–14 days before each product launch. Teaser creative phase followed by conversion creative from launch day. Archived after 30 days. Each drop gets its own campaign to isolate performance from evergreen campaigns.</div></div>
+      <div class="pc"><div class="pb">—</div></div>
     </div>
   </div>
 </div>
@@ -948,58 +973,68 @@ table.dt tr:last-child td{border-bottom:none}
   <span class="stag">02 — Google Ads</span>
   <h2>The New Google Architecture</h2>
 
-  <p>Google Ads serves a fundamentally different role than Meta. Meta reaches people who weren't thinking about Epoché and introduces the brand. Google captures people who are already actively searching for what Epoché sells. These are high-intent buyers — they typed "cotton briefs women" or "ribbed underwear set" into a search bar and are looking for a solution right now.</p>
-  <p>The current Google account skipped the foundational steps and attempted to run PMAX campaigns before the account had conversion data to learn from. The result was predictable: millions of irrelevant impressions, near-zero conversions, and wasted budget. The new approach follows a strict phased rollout, building from intent-capture foundations upward.</p>
+  <p>Google Ads captures people already searching for what Epoché sells — a fundamentally different intent than Meta. The question is not whether to use Google, but in what order to build it and whether PMax belongs from day one.</p>
+
+  <h3>What the historical data tells us</h3>
+  <p>Across March and April, 5 distinct Google campaign types were tested. The results are unambiguous on some fronts, and genuinely unclear on others:</p>
+
+  <div class="sg" style="margin:16px 0 24px">
+    <div class="sc"><span class="sl">Brand Search</span><span class="sv win">$60 avg CPA</span><span class="sn">improving: $172→$78→$12</span></div>
+    <div class="sc"><span class="sl">PMax (well-funded)</span><span class="sv bad">$523 CPA</span><span class="sn">$1,568 spend → 3 purchases</span></div>
+    <div class="sc"><span class="sl">PMax (low budget)</span><span class="sv bad">0 purchases</span><span class="sn">$101–$237 spend each → nothing</span></div>
+    <div class="sc"><span class="sl">Non-Brand Search</span><span class="sv ok">Inconclusive</span><span class="sn">all 3 campaigns paused too early</span></div>
+    <div class="sc"><span class="sl">Shopping</span><span class="sv bad">0 purchases</span><span class="sn">$357 spend, 0 results</span></div>
+  </div>
 
   <div class="prop-block">
-    <div class="prop-hd"><span>Google Ads · Phased Campaign Structure</span><span class="ph-note">$100–165/day Phase 1 → scale as conversion data accumulates</span></div>
-    <div class="prop-row gg prop-sub"><div class="pc">Type</div><div class="pc">Campaign Name</div><div class="pc">Description &amp; Rationale</div><div class="pc" style="text-align:right">Budget</div></div>
+    <div class="prop-hd"><span>Google Ads · Campaign Structure (simultaneous launch)</span><span class="ph-note">3 campaigns launch together · see Tab 03 for full briefs</span></div>
+    <div class="prop-row gg prop-sub"><div class="pc">Type</div><div class="pc">Campaign Name</div><div class="pc">Description &amp; Rationale</div><div class="pc" style="text-align:right">Brief</div></div>
 
     <div class="prop-row gg">
-      <div class="pc"><span class="pill pill-brand">Brand</span><br><span style="font-size:9px;color:var(--mid-grey);font-family:'DM Mono',monospace">Phase 1</span></div>
+      <div class="pc"><span class="pill pill-brand">Brand</span></div>
       <div class="pc"><div class="pn">0505_GAD_SRCH<br>_Brand_US_en</div></div>
-      <div class="pc"><div class="pd">Rename <span class="mono">13.03.26_promin.search_brand.en</span> to this convention. Keep all settings — it's generating $12 CPA conversions in the last 7 days and 40% CTR. Captures searches for "epoché", "epoche studios", "epoche lingerie". Exact and phrase match only. This campaign protects the brand from competitors bidding on the name and captures the warmest possible search intent.</div></div>
-      <div class="pc"><div class="pb">$15/d</div></div>
+      <div class="pc"><div class="pd">Rename <span class="mono">13.03.26_promin.search_brand.en</span> to convention. Keep all settings unchanged — this campaign is the only consistently positive Google signal in the account. $12 CPA in the last 7 days, 40% CTR. Captures anyone already searching for Epoché by name. Exact + phrase match only.</div></div>
+      <div class="pc"><div class="pb" style="color:var(--green)">06</div></div>
     </div>
 
     <div class="prop-row gg">
-      <div class="pc"><span class="pill pill-nb">Non-Brand</span><br><span style="font-size:9px;color:var(--mid-grey);font-family:'DM Mono',monospace">Phase 1</span></div>
+      <div class="pc"><span class="pill pill-nb">Non-Brand</span></div>
       <div class="pc"><div class="pn">0505_GAD_SRCH<br>_NB_Cotton_US_en</div></div>
-      <div class="pc"><div class="pd">High-intent category searches: "cotton briefs women", "ribbed cotton underwear", "soft cotton lingerie", "women's brief set". Exact and phrase match. Negative keywords: cheap, discount, wholesale, bulk, free. Landing page: bundle product page — not the homepage. Ad copy leads with fabric quality and brand positioning, not price. Previous attempts (<span class="mono">15.04.26_promin.search_cotton.brief.en</span>) were paused before accumulating enough data — these campaigns need 14–21 days minimum to evaluate fairly.</div></div>
-      <div class="pc"><div class="pb">$50/d</div></div>
+      <div class="pc"><div class="pd">Rebuild of the twice-attempted <span class="mono">search_cotton.brief.en</span> — which showed no data because it was paused too early both times. Cotton brief keywords have high product-specific intent: "cotton briefs women", "ribbed cotton underwear", "whipped cotton briefs". Exact + phrase match. Strong negative keyword list. Needs a minimum of 3–4 weeks and meaningful spend before evaluation. Landing page: bundle product page. Bundle keywords are handled by PMax, not a second search campaign.</div></div>
+      <div class="pc"><div class="pb" style="color:var(--gold)">07</div></div>
     </div>
 
     <div class="prop-row gg">
-      <div class="pc"><span class="pill pill-nb">Non-Brand</span><br><span style="font-size:9px;color:var(--mid-grey);font-family:'DM Mono',monospace">Phase 1</span></div>
+      <div class="pc"><span class="pill pill-pmax">PMax</span></div>
+      <div class="pc"><div class="pn">0505_GAD_PMAX<br>_Bundle_US_en</div></div>
+      <div class="pc"><div class="pd">Launch simultaneously — not as Phase 3. The historical data shows PMax fails at low budget and generates a high CPA even when funded, but the previous campaigns used a generic asset group (<span class="mono">pmax_general</span>) with no offer focus. This PMax runs a single asset group centred on the bundle offer: bundle imagery, bundle copy, bundle landing page. Conversion values must be set (Purchase higher, Begin Checkout lower) before launch. Audience signals: customer list, purchasers 180d, ATC 30d. PMax is given 4–6 weeks to learn before evaluation.</div></div>
+      <div class="pc"><div class="pb" style="color:var(--gold)">08</div></div>
+    </div>
+
+    <div class="prop-row gg">
+      <div class="pc"><span class="pill pill-nb">Non-Brand</span><br><span style="font-size:9px;color:var(--mid-grey);font-family:'DM Mono',monospace">Phase 2</span></div>
       <div class="pc"><div class="pn">0505_GAD_SRCH<br>_NB_Bundle_US_en</div></div>
-      <div class="pc"><div class="pd">Bundle-specific searches: "underwear bundle women", "lingerie pack", "bra and underwear set", "cotton underwear gift set". Separate from the cotton/material-led campaign to isolate which keyword intent converts better. Directs to bundle landing page. Budget modest until conversion data exists.</div></div>
-      <div class="pc"><div class="pb">$30/d</div></div>
+      <div class="pc"><div class="pd">Bundle-specific search keywords as a Phase 2 addition, after cotton search has established a baseline. Adding this too early creates overlap with PMax's bundle asset group and splits the conversion signal before either campaign has data to learn from. Launch after cotton search generates its first conversions.</div></div>
+      <div class="pc"><div class="pb" style="color:var(--mid-grey)">Ph.2</div></div>
     </div>
 
     <div class="prop-row gg">
       <div class="pc"><span class="pill pill-nb">Competitor</span><br><span style="font-size:9px;color:var(--mid-grey);font-family:'DM Mono',monospace">Phase 2</span></div>
       <div class="pc"><div class="pn">0505_GAD_SRCH<br>_Competitor_US_en</div></div>
-      <div class="pc"><div class="pd">Bid on competitor brand keywords — brands in the same positioning tier (Wear Nala, similar disruptive lingerie brands). Ad copy: direct comparison of value, not price. Reach in-market buyers already aware of the category. Note: requires careful messaging — cannot make claims that can't be substantiated. Phase 2 only after Phase 1 campaigns prove site CVR.</div></div>
-      <div class="pc"><div class="pb">$20/d · Ph.2</div></div>
+      <div class="pc"><div class="pd">Competitor brand bidding. Reach in-market buyers already aware of the category. Requires careful messaging — cannot make comparative claims that cannot be substantiated. Launch after Phase 1 campaigns prove site CVR at an acceptable level.</div></div>
+      <div class="pc"><div class="pb" style="color:var(--mid-grey)">Ph.2</div></div>
     </div>
 
     <div class="prop-row gg">
       <div class="pc"><span class="pill pill-shop">Shopping</span><br><span style="font-size:9px;color:var(--mid-grey);font-family:'DM Mono',monospace">Phase 2</span></div>
       <div class="pc"><div class="pn">0505_GAD_SHOP<br>_Bestsellers_US_en</div></div>
-      <div class="pc"><div class="pd">Standard Shopping — top-performing SKUs only (ribbed cotton brief sets, Slow Morning Sets). Product titles restructured to lead with material and quality: <em>"Ribbed Cotton Brief Set – 3 Pack | epoché"</em>. Negative keyword list: cheap, discount, plus-size (if not targeting). Custom labels by product margin tier. Requires 30+ site conversions/month before launching — Shopping needs CVR data to spend efficiently.</div></div>
-      <div class="pc"><div class="pb">$30/d · Ph.2</div></div>
-    </div>
-
-    <div class="prop-row gg">
-      <div class="pc"><span class="pill pill-pmax">PMax</span><br><span style="font-size:9px;color:var(--mid-grey);font-family:'DM Mono',monospace">Phase 3</span></div>
-      <div class="pc"><div class="pn">0505_GAD_PMAX<br>_Bundles_US_en</div></div>
-      <div class="pc"><div class="pd">Performance Max only after 60+ site conversions/month and strong asset groups. Asset groups segmented by product line (briefs, sets, bras). Separate campaign from Shopping to prevent cannibalization. PMAX launched without conversion history — as happened in March with <span class="mono">13.03.26_promin.pmax_general_MC.en</span> — defaults to cheap traffic, not buyer traffic. Phase 3 is not a timeline, it's a threshold: when the data exists, PMax gets added. Not before.</div></div>
-      <div class="pc"><div class="pb">Phase 3 only</div></div>
+      <div class="pc"><div class="pd">Standard Shopping for top SKUs only (ribbed cotton brief sets, Slow Morning Sets). Previous Shopping campaign (<span class="mono">shopping_top.bid_manual.en</span>) failed because it competed on price with no filtering — cheaper competitors dominate plain Shopping listings. Requires optimised product titles leading with material and quality, strong negative keyword list, and a period of Search + PMax conversions to give the algorithm a purchase signal before launching.</div></div>
+      <div class="pc"><div class="pb" style="color:var(--mid-grey)">Ph.2</div></div>
     </div>
   </div>
 
-  <div class="callout gold">
-    <strong>Why the previous Shopping campaigns failed — and what to do differently.</strong> The previous team paused Shopping because of price-visible listings where cheaper competitors dominate. This is a real problem — but abandoning Shopping entirely is not the solution. The fix is intent filtering: target keywords where the searcher is looking for quality, not price ("soft cotton brief set" rather than "cheap underwear"), and optimize product titles to communicate value before the price is seen. The previous campaign (<span class="mono">18.03.26_promin.shopping_top.bid_manual.en</span>) used top-bid manual strategy without any of these filters — it competed on price by default.
+  <div class="callout red">
+    <strong>The critical condition for PMax to work this time:</strong> The March PMax used a generic asset group with broad creative and no offer focus — the algorithm had nothing specific to optimize toward. The April PMax campaigns were underfunded and produced nothing. The new PMax is different in both respects: one focused asset group (bundle offer, bundle imagery, bundle landing page) and adequate sustained budget. If PMax is launched with a small budget or a generic asset group again, it will repeat the April pattern.
   </div>
 </div>
 
@@ -1193,6 +1228,607 @@ table.dt tr:last-child td{border-bottom:none}
   <div class="foot-meta">Prepared by BrandRap · May 2026<br>Strategy Deep Dive — Confidential</div>
 </div>
 </div><!-- /tab-strategy -->
+
+<!-- ══════════════════════════════════════
+     TAB 3 — CAMPAIGN BRIEFS
+══════════════════════════════════════ -->
+<div id="tab-briefs" class="page">
+<div class="ph">
+  <div class="ph-label">Campaign Briefs · May 2026</div>
+  <h1>Campaigns <em>to Launch</em></h1>
+  <div class="ph-sub">Exact specification for every campaign we are building — ready to execute</div>
+</div>
+
+<div class="callout blue" style="margin-bottom:44px">
+  <strong>A note before reading:</strong> The campaigns, audiences, formats, and hooks outlined here represent our current recommendation based on the historical data and the conversations we have had so far. They are a starting point — not a fixed plan. Every number, audience definition, and structural decision in this document is open to discussion, and we expect to refine them together as we learn more about what works for Epoché. If anything here does not feel right, we want to know. Our goal is to align on a structure that makes sense to everyone involved before anything goes live.
+</div>
+
+<!-- META CAMPAIGNS -->
+<span class="bsec">Meta Ads — 5 Campaigns</span>
+
+<!-- BRIEF 01 -->
+<div class="brief-card">
+  <div class="brief-card-hd">
+    <span class="brief-num">01</span>
+    <span class="brief-campaign-name">0505_META_CBO_TOF_Broad_BundlePack</span>
+    <span class="brief-platform bp-meta">Meta · CBO</span>
+  </div>
+  <div class="brief-body">
+    <div class="brief-label">Campaign Objective</div>
+    <div class="brief-value">Purchase (Conversions) — Highest Volume bidding. Once 50+ purchases/week are consistently reached, switch to Cost Per Result Goal.</div>
+
+    <div class="brief-label">Audience</div>
+    <div class="brief-value">
+      <ul>
+        <li><strong>Adset 1 — Broad:</strong> Women, 25–55, United States. No interest or behavioral restrictions. Advantage+ audience on.</li>
+        <li><strong>Adset 2 — Interest Stack:</strong> Women, 25–55, United States. Interests: Lingerie, Women's fashion, Wellness &amp; self-care, Skincare, Slow living. Advantage+ audience on.</li>
+        <li><strong>Adset 3 — Lookalike (Phase 2):</strong> 1–3% LAL built from purchaser list. Activate once purchaser list exceeds 100 contacts.</li>
+        <li>All adsets exclude: purchasers (180 days), MOF audience, BOF audience.</li>
+      </ul>
+    </div>
+
+    <div class="brief-label">Ad Formats</div>
+    <div class="brief-value">
+      <ul>
+        <li>UGC-style video — unboxing or first wear of the essential cotton bundle. 15–30 sec. Vertical 9:16.</li>
+        <li>Static lifestyle image — product flat lay or on-model, warm natural light. 1:1 and 4:5.</li>
+        <li>Direct-response static — product image with offer callout. 1:1.</li>
+      </ul>
+    </div>
+
+    <div class="brief-label">Main Hooks</div>
+    <div class="brief-value">
+      <ul>
+        <li>The bundle as the hero — all creatives must show the multi-piece set, not a single item.</li>
+        <li>Fabric quality and everyday softness as the reason to buy.</li>
+        <li>Free shipping threshold as the conversion nudge.</li>
+      </ul>
+    </div>
+
+    <div class="brief-label">Landing Page</div>
+    <div class="brief-value last">Bundle product page — not the homepage. URL should point directly to the essential cotton bundle collection or product page.</div>
+  </div>
+  <div class="brief-goal">The goal of this campaign is to <strong>scale the proven bundle offer against a broad cold audience</strong>. As new creatives are validated in <strong>0505_META_ABO_TOF_Broad_CreoTest</strong>, winners are promoted into this CBO as new adsets. This campaign is the destination for proven combinations — not the testing ground.</div>
+</div>
+
+<!-- BRIEF 02 -->
+<div class="brief-card">
+  <div class="brief-card-hd">
+    <span class="brief-num">02</span>
+    <span class="brief-campaign-name">0505_META_ABO_TOF_Broad_CreoTest</span>
+    <span class="brief-platform bp-meta">Meta · ABO</span>
+  </div>
+  <div class="brief-body">
+    <div class="brief-label">Campaign Objective</div>
+    <div class="brief-value">Purchase (Conversions) — Highest Volume. Fixed equal budget per adset so that all creative variants receive the same exposure. Do not use CBO here — budget equality is necessary for a clean test read.</div>
+
+    <div class="brief-label">Audience</div>
+    <div class="brief-value">
+      <ul>
+        <li>All adsets: Broad, Women 25–55, United States. Targeting is identical across all adsets so that any performance difference reflects the creative alone, not the audience.</li>
+        <li>Maximum 5 adsets active at any time. When a new creative needs testing, pause the worst-performing adset first.</li>
+        <li>All adsets exclude: purchasers 180d, MOF audience, BOF audience.</li>
+      </ul>
+    </div>
+
+    <div class="brief-label">Ad Formats</div>
+    <div class="brief-value">
+      <ul>
+        <li><strong>Variant A:</strong> Talking-head UGC — creator speaks directly to camera about why they switched to Epoché. No text overlay. Raw, authentic feel.</li>
+        <li><strong>Variant B:</strong> Aesthetic editorial reel — product in motion, natural light, no voiceover. Music only. Brand-world content.</li>
+        <li><strong>Variant C:</strong> Before/after — "what I used to wear vs. what I wear now." Product comparison angle.</li>
+        <li>Each variant runs as its own adset with identical copy and landing page. Only the video changes.</li>
+      </ul>
+    </div>
+
+    <div class="brief-label">Main Hooks</div>
+    <div class="brief-value">
+      <ul>
+        <li>Same hooks as Brief 01 — the variable being tested is the format, not the message. Consistent copy is required for a clean comparison.</li>
+      </ul>
+    </div>
+
+    <div class="brief-label">Landing Page</div>
+    <div class="brief-value last">Bundle product page — same as Brief 01. Consistent landing page is required to isolate creative performance.</div>
+  </div>
+  <div class="brief-goal">The goal of this campaign is to <strong>identify which creative format — UGC talking head, editorial, or narrative — drives the lowest CPA</strong> for a cold audience. Winners are promoted to <strong>0505_META_CBO_TOF_Broad_BundlePack</strong> as the new primary creative. Adsets that exhaust the 2× threshold without a qualifying purchase are paused and replaced.</div>
+</div>
+
+<!-- BRIEF 03 -->
+<div class="brief-card">
+  <div class="brief-card-hd">
+    <span class="brief-num">03</span>
+    <span class="brief-campaign-name">0505_META_ABO_TOF_Interest_3for39</span>
+    <span class="brief-platform bp-meta">Meta · ABO</span>
+  </div>
+  <div class="brief-body">
+    <div class="brief-label">Campaign Objective</div>
+    <div class="brief-value">Purchase (Conversions) — Highest Volume. ABO with fixed equal budget per adset to compare audience performance.</div>
+
+    <div class="brief-label">Audience</div>
+    <div class="brief-value">
+      <ul>
+        <li><strong>Adset 1 — Fashion &amp; Lifestyle:</strong> Women 25–45, US. Interests: Women's fashion, Lingerie, Online shopping, Fashion bloggers.</li>
+        <li><strong>Adset 2 — Wellness &amp; Self-care:</strong> Women 25–50, US. Interests: Wellness, Self-care, Meditation, Yoga, Slow living, Minimalism.</li>
+        <li>Excludes: purchasers 180d, MOF audience, BOF audience. Audience pool is separate from Brief 01 via custom exclusion.</li>
+      </ul>
+    </div>
+
+    <div class="brief-label">Ad Formats</div>
+    <div class="brief-value">
+      <ul>
+        <li>Static with price anchor — "3 for $39" clearly visible alongside the product. Clean, minimal design.</li>
+        <li>Short video — product in three colorways or fabric close-up, ending on the price offer. Under 15 seconds.</li>
+        <li>The offer must be visible in the creative. This campaign leads with value, not brand story.</li>
+      </ul>
+    </div>
+
+    <div class="brief-label">Main Hooks</div>
+    <div class="brief-value">
+      <ul>
+        <li>Price as the entry point — "3 for $39" as the primary hook for cold interest audiences.</li>
+        <li>Low barrier to try — position as the easiest way to discover the brand.</li>
+        <li>Product quality as the reinforcement — the price is the door, the fabric is the reason to stay.</li>
+      </ul>
+    </div>
+
+    <div class="brief-label">Landing Page</div>
+    <div class="brief-value last">3-for-39 product page or the specific bundle SKU. The offer in the ad must match the page the buyer lands on exactly.</div>
+  </div>
+  <div class="brief-goal">The goal of this campaign is to <strong>test whether a price-led entry offer converts interest-targeted cold audiences more efficiently than the bundle-first approach</strong> in Brief 01.</div>
+</div>
+
+<!-- BRIEF 04 -->
+<div class="brief-card">
+  <div class="brief-card-hd">
+    <span class="brief-num">04</span>
+    <span class="brief-campaign-name">0505_META_ABO_MOF_Warm30d_SocProof</span>
+    <span class="brief-platform bp-meta">Meta · ABO</span>
+  </div>
+  <div class="brief-body">
+    <div class="brief-label">Campaign Objective</div>
+    <div class="brief-value">Purchase (Conversions) — Highest Volume. ABO with separate budget per adset to compare which warm audience source performs best.</div>
+
+    <div class="brief-label">Audience</div>
+    <div class="brief-value">
+      <ul>
+        <li><strong>Adset 1 — Website Visitors:</strong> Website visitors last 30–90 days (product or collection pages). Excludes homepage-only sessions where possible.</li>
+        <li><strong>Adset 2 — IG Engagers:</strong> Instagram profile engagers last 30 days — post engagement, profile visit, story swipe, reel interaction.</li>
+        <li><strong>Adset 3 — Video Viewers:</strong> Users who watched 50%+ of any Epoché video in the last 30 days.</li>
+        <li>All three adsets are kept separate — do not merge them. The ABO structure exists precisely to evaluate each source independently.</li>
+        <li>All adsets exclude: purchasers last 180 days. All excluded from TOF campaigns to prevent overlap.</li>
+      </ul>
+    </div>
+
+    <div class="brief-label">Ad Formats</div>
+    <div class="brief-value">
+      <ul>
+        <li>Social proof compilation — screenshots or voiced readings of real customer reviews covering fabric feel, comfort, and sizing.</li>
+        <li>Product detail video — close-up of fabric texture, waistband, and finish quality. No voiceover. Let the product speak.</li>
+      </ul>
+    </div>
+
+    <div class="brief-label">Main Hooks</div>
+    <div class="brief-value">
+      <ul>
+        <li>Trust and validation — these users already know the brand. The question being answered is "why should I trust this?" not "have you heard of us?"</li>
+        <li>Real customer voice — reviews, user-submitted content, and unfiltered reactions carry more weight here than polished editorial.</li>
+        <li>Product craftsmanship — fabric quality and construction details as proof of value at the price point.</li>
+      </ul>
+    </div>
+
+    <div class="brief-label">Landing Page</div>
+    <div class="brief-value last">Bundle product page or the all-products collection. This audience is familiar with the brand, so a broader entry point is acceptable. Reviews section on the landing page strengthens conversion.</div>
+  </div>
+  <div class="brief-goal">The goal of this campaign is to <strong>convert warm audiences while identifying which warm audience source — website visitors, IG engagers, or video viewers — responds best to trust-building creative</strong>. The three separate adsets allow direct comparison. The best-performing audience type informs how MOF budget is allocated as spend scales. There is no external A/B test here — the test is internal between the three adsets.</div>
+</div>
+
+<!-- BRIEF 05 -->
+<div class="brief-card">
+  <div class="brief-card-hd">
+    <span class="brief-num">05</span>
+    <span class="brief-campaign-name">0505_META_ABO_BOF_ATC7d_Recovery</span>
+    <span class="brief-platform bp-meta">Meta · ABO</span>
+  </div>
+  <div class="brief-body">
+    <div class="brief-label">Campaign Objective</div>
+    <div class="brief-value">Purchase (Conversions) — Highest Volume. Single adset. Small audience — do not scale budget until audience size grows alongside site traffic.</div>
+
+    <div class="brief-label">Audience</div>
+    <div class="brief-value">
+      <ul>
+        <li><strong>Single adset:</strong> Add to Cart last 7 days + Initiate Checkout last 7 days — combined into one audience for maximum reach within the BOF window.</li>
+        <li>Excludes: purchasers last 180 days.</li>
+        <li>Frequency cap: 3 impressions per person per week. This audience is small and will reach high frequency quickly without a cap.</li>
+        <li>Excluded from all TOF and MOF campaigns.</li>
+      </ul>
+    </div>
+
+    <div class="brief-label">Ad Formats</div>
+    <div class="brief-value">
+      <ul>
+        <li>Cart reminder static — minimal design, clear product image, direct CTA. Warm tone, not pushy.</li>
+        <li>Discount overlay variant (if welcome offer is available) — same visual style with 10% off messaging added.</li>
+        <li>Rotate creative every 7–10 days to avoid fatigue. This audience will see the ad repeatedly.</li>
+      </ul>
+    </div>
+
+    <div class="brief-label">Main Hooks</div>
+    <div class="brief-value">
+      <ul>
+        <li>Recovery and familiarity — the viewer already knows the product. The hook is a low-friction reminder, not a new discovery.</li>
+        <li>"You left something behind" — direct, personal, warm.</li>
+        <li>Welcome discount as the conversion nudge if applicable.</li>
+      </ul>
+    </div>
+
+    <div class="brief-label">Landing Page</div>
+    <div class="brief-value last">The exact product page the user added to cart, via dynamic product ads if possible. If not, the bundle product page. Do not send to the homepage.</div>
+  </div>
+  <div class="brief-goal">The goal of this campaign is to <strong>recover cart abandoners with the minimum spend and maximum relevance</strong>. This is not an A/B test — it is a recovery system. Success is measured by BOF CPA vs. blended account CPA. BOF CPA should be at least 2× better than TOF CPA to justify the audience exclusion overhead.</div>
+</div>
+
+<!-- GOOGLE CAMPAIGNS -->
+<span class="bsec">Google Ads — 3 Campaigns (launch together)</span>
+
+<!-- BRIEF 06 -->
+<div class="brief-card">
+  <div class="brief-card-hd">
+    <span class="brief-num">06</span>
+    <span class="brief-campaign-name">0505_GAD_SRCH_Brand_US_en</span>
+    <span class="brief-platform bp-google">Google · Search</span>
+  </div>
+  <div class="brief-body">
+    <div class="brief-label">Bidding Strategy</div>
+    <div class="brief-value">Maximize Conversions. Both Purchase and Begin Checkout remain active as primary conversions — Purchase assigned a higher conversion value, Begin Checkout a lower one. This gives Smart Bidding enough signal volume to learn while still signalling that purchases are more valuable. Once purchase volume is consistently higher, transition to Target CPA or Purchase-only bidding.</div>
+
+    <div class="brief-label">Target Audiences</div>
+    <div class="brief-value">
+      <ul>
+        <li>Keywords (Exact + Phrase match only): [epoché], [epoche], [epoche studios], [epoche lingerie], [epoché underwear], "epoché briefs", "epoche cotton".</li>
+        <li>Geography: United States.</li>
+        <li>Language: English.</li>
+        <li>No broad match — brand campaigns should only fire on clear brand intent signals.</li>
+      </ul>
+    </div>
+
+    <div class="brief-label">Ad Creatives</div>
+    <div class="brief-value">
+      <ul>
+        <li>Responsive Search Ad — 3 headlines minimum, 2 descriptions. Pin Headline 1 to brand name.</li>
+        <li>Ad extensions: Sitelinks (Shop Bundles, New Arrivals, About Epoché, Free Shipping Info), Callouts (Free Shipping $75+, Whipped Cotton, New Drop).</li>
+      </ul>
+    </div>
+
+    <div class="brief-label">Landing Page</div>
+    <div class="brief-value last">Homepage or all-products collection page. Brand search traffic knows who they're looking for — a broad entry point is appropriate here.</div>
+  </div>
+  <div class="brief-goal">The goal of this campaign is to <strong>protect brand searches and capture high-intent users already looking for Epoché by name</strong>. There is no A/B test in this campaign — it is an always-on brand protection campaign. Performance is monitored monthly; budget adjusted only if CPA rises above $120.</div>
+</div>
+
+<!-- BRIEF 07 -->
+<div class="brief-card">
+  <div class="brief-card-hd">
+    <span class="brief-num">07</span>
+    <span class="brief-campaign-name">0505_GAD_SRCH_NB_Cotton_US_en</span>
+    <span class="brief-platform bp-google">Google · Search</span>
+  </div>
+  <div class="brief-body">
+    <div class="brief-label">Bidding Strategy</div>
+    <div class="brief-value">Maximize Clicks for the first 14 days (to gather data). Switch to Maximize Conversions once 10+ purchase conversions have been recorded in the campaign.</div>
+
+    <div class="brief-label">Target Audiences</div>
+    <div class="brief-value">
+      <ul>
+        <li><strong>Ad Group 1 — Exact_CottonBriefs:</strong> [cotton briefs women], [ribbed cotton underwear], [cotton brief set women], [whipped cotton briefs].</li>
+        <li><strong>Ad Group 2 — Phrase_LingerieCategory:</strong> "cotton underwear women", "soft cotton lingerie", "women's ribbed briefs", "cotton underwear set".</li>
+        <li>Negative keywords (apply to all ad groups): cheap, discount, sale, wholesale, bulk, free, plus-size, maternity, men's, boy shorts.</li>
+        <li>Geography: United States. Language: English.</li>
+      </ul>
+    </div>
+
+    <div class="brief-label">Ad Creatives</div>
+    <div class="brief-value">
+      <ul>
+        <li>1 Responsive Search Ad per ad group. Use the ad group's keyword theme in at least one headline (pinned or unpinned).</li>
+        <li>Ad extensions: Sitelinks (Shop Bundles, 3 for $39, New Collection, Free Shipping), Callouts (Whipped Cotton, Minimal Cut, New Drop Arriving), Structured Snippets (Products: Briefs, Sets, Bras, Bundles).</li>
+      </ul>
+    </div>
+
+    <div class="brief-label">Landing Page</div>
+    <div class="brief-value last">Bundle product page. Do not send non-brand search traffic to the homepage — these visitors are looking for a specific product type and should land on it immediately.</div>
+  </div>
+  <div class="brief-goal">The goal of this campaign is to <strong>test whether non-brand search traffic for cotton brief keywords converts at a viable CPA</strong> when sent to a focused product landing page.</div>
+</div>
+
+<!-- BRIEF 08 -->
+<div class="brief-card">
+  <div class="brief-card-hd">
+    <span class="brief-num">08</span>
+    <span class="brief-campaign-name">0505_GAD_PMAX_Bundle_US_en</span>
+    <span class="brief-platform bp-google">Google · PMax</span>
+  </div>
+  <div class="brief-body">
+    <div class="brief-label">Bidding Strategy</div>
+    <div class="brief-value">Maximize Conversions with conversion values set before launch — Purchase assigned a higher value than Begin Checkout. Both conversion actions remain active. After 30+ purchase conversions accumulate, evaluate switching to Target ROAS or Target CPA. Do not pause or evaluate before 4–6 weeks of sustained spend — PMax requires time to exit its learning phase.</div>
+
+    <div class="brief-label">Target Audiences</div>
+    <div class="brief-value">
+      <ul>
+        <li>PMax manages its own audience discovery — do not restrict placements. Provide audience signals as guides, not constraints.</li>
+        <li><strong>Audience signals:</strong> Customer list (all past purchasers), purchasers last 180 days, ATC events last 30 days, interests: women's fashion, lingerie, wellness — in that priority order. The algorithm treats these as directional signals, not restrictions.</li>
+        <li><strong>Brand keyword exclusions:</strong> Add all Epoché brand terms as campaign-level negative keywords to prevent cannibalization of the Brand Search campaign.</li>
+        <li>Geography: United States. Language: English.</li>
+      </ul>
+    </div>
+
+    <div class="brief-label">Ad Formats</div>
+    <div class="brief-value">
+      <ul>
+        <li><strong>Single asset group — bundle offer only.</strong> Do not use a generic asset group. Every asset in this group references the bundle.</li>
+        <li>Images: bundle flat lay, product lifestyle, fabric close-up. Multiple ratios (1:1, 4:5, 1.91:1).</li>
+        <li>Videos: repurpose best-performing Meta UGC bundle creative. 15–30 sec. Vertical and landscape formats.</li>
+        <li>Final URL: bundle product page.</li>
+      </ul>
+    </div>
+
+    <div class="brief-label">Main Hooks</div>
+    <div class="brief-value">
+      <ul>
+        <li>Bundle as the entry offer — the same angle proven effective on Meta.</li>
+        <li>Fabric quality and everyday wear as the reason to choose Epoché over alternatives.</li>
+        <li>Assets must work across all Google placements: Search, Shopping, Display, YouTube, and Gmail.</li>
+      </ul>
+    </div>
+
+    <div class="brief-label">Landing Page</div>
+    <div class="brief-value last">Bundle product page — single focused destination. All assets point here. Do not use the homepage or a collection page.</div>
+  </div>
+  <div class="brief-goal">The goal of this campaign is to <strong>discover bundle buyers across Google's full inventory — Search, Shopping, Display, YouTube, Gmail — alongside Brief 07, not after it</strong>. PMax and Search run simultaneously from day one as parallel learners. PMax handles broad discovery with the bundle offer; Search handles specific cotton brief intent. Success is evaluated after 4–6 weeks of sustained spend, comparing PMax CPA against Brand Search as a benchmark.</div>
+</div>
+
+<div class="pfoot">
+  <div class="foot-brand">epoché</div>
+  <div class="foot-meta">Prepared by BrandRap · May 2026<br>Campaign Briefs — Confidential</div>
+</div>
+</div><!-- /tab-briefs -->
+
+<!-- ══════════════════════════════════════
+     TAB 4 — REVISED GAMEPLAN
+══════════════════════════════════════ -->
+<div id="tab-revised" class="page">
+<div class="ph">
+  <div class="ph-label">Revised Gameplan · Post-Meeting · May 2026</div>
+  <h1>Answers &amp; <em>Revised Plan</em></h1>
+  <div class="ph-sub">Direct responses to every question raised in the review meeting — and what changes as a result</div>
+</div>
+
+<div class="callout blue" style="margin-bottom:40px">
+  <strong>Context:</strong> During the presentation of Tabs 01 and 02, Anna raised a series of specific questions where the original plan either lacked clarity, had logical gaps, or made assumptions that needed to be stated explicitly. This tab addresses each of those points in order, then presents the revised campaign structure and approach that results from those answers.
+</div>
+
+<!-- ─── Q1: TRACKING ─── -->
+<div class="section">
+  <span class="stag">Question 01</span>
+  <h2>"Why remove Amplitude if it's free? I don't want to depend on data only you share with me."</h2>
+
+  <p>This was a fair pushback. The original framing — that having multiple tracking tools creates conflicts and should be consolidated — was technically correct but poorly explained, and it understandably read as a pitch to make Epoché dependent on BrandRap's own tooling.</p>
+
+  <p><strong>What's actually happening:</strong> BrandRap's server-side tracking is not a reporting dashboard. It is a data source — a layer that improves how many events get recorded by capturing what browsers with ad blockers, incognito mode, and privacy restrictions would otherwise miss. That data feeds into Shopify, and Shopify is then read by whatever reporting tools Epoché already uses.</p>
+
+  <p><strong>The concern about four tracking scripts is real:</strong> Every tracking script added to a Shopify storefront runs on page load, competes for execution, and can cause events to fire inconsistently — one tool picks up the add-to-cart, another doesn't. The result is that no tool shows the same numbers, and the instinct to cross-reference between them becomes meaningless because they're not disagreeing due to attribution methodology, they're disagreeing because they literally captured different events.</p>
+
+  <div class="callout green">
+    <strong>Agreed resolution from the meeting:</strong> BrandRap implements server-side tracking. Amplitude is removed (it is a free plan and overlaps with Triple Whale's capabilities). Triple Whale stays as the primary reporting interface alongside Shopify native analytics. BrandRap's tracking becomes a data source — not a replacement for Epoché's reporting access. Anna evaluates whether Triple Whale covers everything needed before making any further changes.
+  </div>
+
+  <h4>What this changes in the plan</h4>
+  <p>Nothing changes in campaign structure. The server-side tracking implementation is a prerequisite — it improves the signal quality feeding into Meta and Google, which means bid strategies and attribution both become more reliable over time. The timeline for the tracking setup is dependent on GoDaddy access for DNS migration to Cloudflare.</p>
+</div>
+
+<hr class="rule">
+
+<!-- ─── Q3: CBO VS ABO ─── -->
+<div class="section">
+  <span class="stag">Question 02</span>
+  <h2>"I don't understand why CBO and ABO. What are we actually testing? Are the creatives the same or different?"</h2>
+
+  <p><strong>How it actually works:</strong></p>
+
+  <div class="funnel-compare" style="margin:20px 0">
+    <div class="fc-col">
+      <div class="fc-hd current">ABO — The Testing Campaign</div>
+      <div class="fc-body">
+        <div class="fc-stage">
+          <span class="fc-stage-label tof">Purpose</span>
+          <div class="fc-stage-title">Validate combinations before committing budget</div>
+          <ul class="fc-list">
+            <li>Fixed budget per adset — Meta does not choose winners, you do</li>
+            <li>Equal spend across adsets means a fair comparison between them</li>
+            <li>Used to test ONE variable at a time: same audience, different creative — or same creative, different audience. Never both changing simultaneously.</li>
+            <li>When an adset hits below the CPA threshold (2× target CPA) with meaningful spend, it graduates to the CBO</li>
+            <li>When an adset exceeds the CPA threshold, it is paused and replaced</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="fc-col">
+      <div class="fc-hd proposed">CBO — The Scaling Campaign</div>
+      <div class="fc-body">
+        <div class="fc-stage">
+          <span class="fc-stage-label tof">Purpose</span>
+          <div class="fc-stage-title">Scale what's already proven to work</div>
+          <ul class="fc-list">
+            <li>CBO lets Meta distribute budget automatically toward the best-performing adset</li>
+            <li>Only proven combinations live here — audience + creative pairings that hit CPA target in ABO testing</li>
+            <li>This campaign should be relatively stable — not the place for experiments</li>
+            <li>As new winners emerge from ABO testing, they are added here</li>
+            <li>As adsets here start degrading (creative fatigue, audience saturation), they are refreshed with new ABO-proven assets</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout gold">
+    <strong>One variable at a time — always.</strong> If we test creative A vs creative B, the audience must be identical in both adsets. If we test audience X vs audience Y, the creative must be identical. The moment two variables change simultaneously, the result tells us nothing actionable. This was the core problem with the existing account — multiple campaigns changing audience, creative, offer, and budget type all at once.
+  </div>
+</div>
+
+<!-- ─── Q6: MOF TIMING ─── -->
+<div class="section">
+  <span class="stag">Question 03</span>
+  <h2>"Do we start MOF immediately, or wait for TOF to build the audience first?"</h2>
+
+  <p>The short answer is: start MOF now, with one adset, at a low budget.</p>
+
+  <p>The concern behind the question was valid — if TOF hasn't run long enough, the MOF retargeting audience (website visitors, IG engagers) might be too small to deliver against efficiently. However, Epoché already has months of organic Instagram traffic and some paid traffic history. The audience pool isn't empty — it's just untapped.</p>
+
+  <div class="callout gold">
+    <strong>The minimum viable MOF:</strong> A combined audience of Instagram profile engagers (last 30 days) + website visitors (last 30 days) will typically be at least 5,000–20,000 people given the brand's current organic presence. That's enough for one adset without excessive frequency. As TOF campaigns drive more traffic, this audience grows — and MOF naturally scales with it. There is no reason to wait.
+  </div>
+
+</div>
+
+<hr class="rule">
+
+<!-- ─── Q7: CREATIVE CONSTRAINTS ─── -->
+<div class="section">
+  <span class="stag">Question 04</span>
+  <h2>Creative constraints confirmed in the meeting</h2>
+
+  <p>Anna raised two specific factual corrections during the creative review that must be applied to all campaigns immediately.</p>
+
+  <ul class="ilist">
+    <li>
+      <span class="in" style="color:var(--accent)">!</span>
+      <div><strong>No 2XL or 3XL sizing in any creative.</strong> These sizes are not currently in stock. Any creative showing or referencing these sizes must be revised before going live. Anna will notify BrandRap when the extended size collection is ready — at that point, dedicated creatives for those sizes can be produced and launched as a separate campaign.</div>
+    </li>
+    <li>
+      <span class="in" style="color:var(--accent)">!</span>
+      <div><strong>Size charts vary by product.</strong> Do not use a universal size chart in any creative or landing page content. If sizing information is needed in an ad, reference "see size guide on product page" rather than displaying chart figures directly.</div>
+    </li>
+    <li>
+      <span class="in" style="color:var(--accent)">!</span>
+      <div><strong>Creatives must show actual Epoché products.</strong> The initial mood board concepts included products and aesthetics that don't represent the current collection. All live creatives must use imagery from the actual Epoché catalog — not conceptual or AI-generated product representations. The new catalog shoot materials, when available, should be the primary source for all creative production.</div>
+    </li>
+    <li>
+      <span class="in green">✓</span>
+      <div><strong>New catalog shoot is complete.</strong> Anna confirmed the shoot happened and materials are pending. These should be shared with BrandRap as soon as received — high-quality, clean product shots against white or natural backgrounds are immediately usable across all Meta and Google ad formats without additional editing.</div>
+    </li>
+  </ul>
+</div>
+
+<hr class="rule">
+
+<!-- ─── Q8: 90 DAYS / PARALLEL RUN ─── -->
+<div class="section">
+  <span class="stag">Question 05</span>
+  <h2>"I'm not comfortable pausing everything for 90 days and trusting you entirely."</h2>
+
+  <p>This was a legitimate concern, not a negotiating tactic. The original ask — pause all existing campaigns, give BrandRap full control for 90 days — was framed as necessary for clean data. Anna's pushback was: that's a significant leap of faith given that the presentation had unresolved logical gaps.</p>
+
+  <p><strong>What she agreed to:</strong> BrandRap launches new campaigns in parallel with whatever is currently running. No existing campaigns are paused on Anna's side. The new BrandRap campaigns run alongside, and performance is compared in real time. As BrandRap campaigns prove better results, budget naturally migrates toward them.</p>
+
+  <div class="callout red">
+    <strong>The real risk of running in parallel:</strong> Audience overlap. If BrandRap's prospecting CBO and an existing prospecting campaign are both targeting Broad, Women 25–55, US — they are bidding against each other in the same auction, inflating CPMs for both, and splitting Meta's learning signal. The compromise is: BrandRap campaigns use exclusion audiences to avoid overlapping with whatever is already running. This is not ideal, but it's workable as a transition arrangement. As BrandRap campaigns prove results, consolidation to a single operator happens naturally.
+  </div>
+
+</div>
+
+<hr class="rule">
+
+<!-- ─── REVISED PLAN SUMMARY ─── -->
+<div class="section">
+  <span class="stag">Revised Approach</span>
+  <h2>What Changes, What Stays the Same</h2>
+
+  <div class="change-table">
+    <div class="ct-hd">Original Plan → Revised After Meeting</div>
+    <div class="ct-row" style="grid-template-columns:1fr 1fr 1fr">
+      <div class="ct-cell"><strong>Item</strong></div>
+      <div class="ct-cell"><strong>Original</strong></div>
+      <div class="ct-cell"><strong>Revised</strong></div>
+    </div>
+    <div class="ct-row" style="grid-template-columns:1fr 1fr 1fr">
+      <div class="ct-cell">Account control</div>
+      <div class="ct-cell">Pause all existing campaigns, BrandRap takes full control</div>
+      <div class="ct-cell"><span class="badge b-new">Changed</span> New campaigns run in parallel. Consolidation happens as results prove the approach.</div>
+    </div>
+    <div class="ct-row" style="grid-template-columns:1fr 1fr 1fr">
+      <div class="ct-cell">CBO vs ABO logic</div>
+      <div class="ct-cell">Purpose and relationship between the two was unclear</div>
+      <div class="ct-cell"><span class="badge b-new">Clarified</span> ABO = test one variable at a time. CBO = proven winners only. One variable changes at a time, never both simultaneously.</div>
+    </div>
+    <div class="ct-row" style="grid-template-columns:1fr 1fr 1fr">
+      <div class="ct-cell">Tracking tools</div>
+      <div class="ct-cell">Implied consolidation away from existing tools</div>
+      <div class="ct-cell"><span class="badge b-new">Clarified</span> Triple Whale stays. Amplitude removed. BrandRap tracking = additional data source into Shopify.</div>
+    </div>
+    <div class="ct-row" style="grid-template-columns:1fr 1fr 1fr">
+      <div class="ct-cell">MOF launch timing</div>
+      <div class="ct-cell">Unclear — implied waiting for TOF to build audience</div>
+      <div class="ct-cell"><span class="badge b-new">Clarified</span> MOF launches at the same time as TOF. Starts with 1 adset, scales with traffic volume.</div>
+    </div>
+    <div class="ct-row" style="grid-template-columns:1fr 1fr 1fr">
+      <div class="ct-cell">Creative sizing</div>
+      <div class="ct-cell">Included 2XL/3XL references</div>
+      <div class="ct-cell"><span class="badge b-active">Fixed</span> No 2XL/3XL in any creative until extended sizes are in stock and Anna confirms.</div>
+    </div>
+    <div class="ct-row" style="grid-template-columns:1fr 1fr 1fr">
+      <div class="ct-cell">Creative assets</div>
+      <div class="ct-cell">Mood board with conceptual imagery</div>
+      <div class="ct-cell"><span class="badge b-active">Fixed</span> All live creatives use actual Epoché products. New catalog shoot materials are primary source.</div>
+    </div>
+    <div class="ct-row" style="grid-template-columns:1fr 1fr 1fr">
+      <div class="ct-cell">BOF campaign</div>
+      <div class="ct-cell">Proposed — no existing cart recovery campaign</div>
+      <div class="ct-cell"><span class="badge b-active">Priority</span> Launch immediately. 10:1 ATC ratio + no BOF campaign = the easiest purchases in the funnel being left unreached.</div>
+    </div>
+    <div class="ct-row" style="grid-template-columns:1fr 1fr 1fr">
+      <div class="ct-cell">Conversion tracking (Google)</div>
+      <div class="ct-cell">Both Purchase and Begin Checkout counted as conversions</div>
+      <div class="ct-cell"><span class="badge b-active">Updated</span> Both conversion actions remain active. Purchase assigned higher value, Begin Checkout lower value. Transition to Purchase-only once purchase volume is sufficient.</div>
+    </div>
+  </div>
+</div>
+
+<hr class="rule">
+
+<!-- BLOCKERS -->
+<div class="section">
+  <span class="stag">Blockers &amp; Dependencies</span>
+  <h2>What Needs to Happen Before Campaigns Launch</h2>
+
+  <ul class="ilist">
+    <li>
+      <span class="in gold">→</span>
+      <div><strong>GoDaddy access for DNS migration.</strong> Required for server-side tracking setup via Cloudflare. Anna confirmed she will share access. Veronica (email marketing) should be looped in — not because the migration will break email, but because it's a DNS change and she should be aware in case anything needs manual review post-migration.</div>
+    </li>
+    <li>
+      <span class="in gold">→</span>
+      <div><strong>Google Ads conversion value setup.</strong> Before launching new campaigns, assign differentiated conversion values to the two active conversion actions: <em>Google Shopping App Purchase</em> should carry a higher value and <em>Google Shopping App Begin Checkout</em> a lower one. With purchase volume still low, keeping both active gives Smart Bidding the signal volume it needs to learn — the value differential ensures the algorithm understands that purchases matter more than checkout initiations. Once purchase volume grows consistently, the account can transition to Purchase-only bidding cleanly.</div>
+    </li>
+    <li>
+      <span class="in gold">→</span>
+      <div><strong>Catalog shoot materials.</strong> Anna confirmed materials are coming. As soon as they are available, they should be shared with BrandRap — these replace all conceptual creative concepts and become the foundation for the first round of Meta ad creatives.</div>
+    </li>
+    <li>
+      <span class="in gold">→</span>
+      <div><strong>Creative approval on sizing.</strong> Any existing creative that references 2XL or 3XL, or uses a universal size chart, must be pulled and revised before running. BrandRap will audit all current creative assets and flag any that need changes.</div>
+    </li>
+    <li>
+      <span class="in gold">→</span>
+      <div><strong>May 15 drop preparation.</strong> If the double launch date holds, teaser campaigns should begin 10–14 days prior. This means campaign briefs for the drop need to be finalized within the next few days — product name, offer structure, and any specific messaging or visual direction from Anna.</div>
+    </li>
+  </ul>
+</div>
+
+<div class="pfoot">
+  <div class="foot-brand">epoché</div>
+  <div class="foot-meta">Revised Gameplan — Post-Meeting · May 2026<br>Confidential — Not for Distribution</div>
+</div>
+</div><!-- /tab-revised -->
 
 <script>
 function sw(id,btn){
